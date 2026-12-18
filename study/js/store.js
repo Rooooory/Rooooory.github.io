@@ -63,6 +63,36 @@
       return Object.prototype.hasOwnProperty.call(notes, chapter.key);
     },
 
+    /** 本机已自定义的某章笔记块（没有返回 null） */
+    getChapter: function (key) {
+      return Object.prototype.hasOwnProperty.call(notes, key) ? clone(notes[key]) : null;
+    },
+
+    /** 本机自定义过的章节 key 列表 */
+    noteKeys: function () {
+      return Object.keys(notes);
+    },
+
+    /**
+     * 用仓库里的章节文档覆盖本机自定义笔记：
+     *  - chapters（章节key -> Block[]）里的章节以仓库为准
+     *  - removedKeys 里的章节从本机移除（仓库文档被删除，如其他设备点了“恢复默认”）
+     *  - 仅本机存在的章节保留（尚未推送的本地修改不丢）
+     */
+    applyRemote: function (chapters, removedKeys) {
+      var remote = chapters || {};
+      var removed = removedKeys || [];
+      var next = {};
+      Object.keys(remote).forEach(function (k) { next[k] = clone(remote[k]); });
+      Object.keys(notes).forEach(function (k) {
+        if (Object.prototype.hasOwnProperty.call(next, k)) return;
+        if (removed.indexOf(k) > -1) return;
+        next[k] = clone(notes[k]);
+      });
+      notes = next;
+      write(NOTES_KEY, notes);
+    },
+
     saveBlocks: function (chapter, blocks) {
       notes[chapter.key] = clone(blocks);
       return write(NOTES_KEY, notes);

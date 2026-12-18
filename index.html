@@ -41,6 +41,7 @@
         <a href="#/cn" data-nav="cn">计网</a>
       </nav>
       <div class="nav-right">
+        <button type="button" class="cloud-btn" id="cloud-btn" title="云端笔记：连接 GitHub 仓库">☁ 云端</button>
         <a class="hdr-stat" id="hdr-progress" href="#/" title="总体刷题进度">已刷 0 / 0</a>
         <button type="button" class="theme-btn" id="theme-toggle" aria-label="切换深浅色">☾</button>
       </div>
@@ -59,7 +60,7 @@
   <footer class="foot">
     <div class="foot-in">
       <span class="foot-copy">© 2022 – 2026 <a href="#/">Rooooory</a> · 408 复习站</span>
-      <span>笔记与作答保存在当前浏览器的 localStorage，清除站点数据会一并清空。</span>
+      <span>笔记连接 GitHub 后写入仓库 data/notes.json，未连接时与作答记录一起保存在本机浏览器。</span>
       <span>种子题目来源：严蔚敏 / 唐朔飞 / 汤小丹 / 谢希仁教材例题与课后题、408 真题及 408-review。</span>
     </div>
   </footer>
@@ -69,6 +70,7 @@
   <script src="study/js/theme.js"></script>
   <script src="study/js/md.js"></script>
   <script src="study/js/store.js"></script>
+  <script src="study/js/cloud.js"></script>
   <script src="study/js/data-ds.js"></script>
   <script src="study/js/data-co.js"></script>
   <script src="study/js/data-os.js"></script>

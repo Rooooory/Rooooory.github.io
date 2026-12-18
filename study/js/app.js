@@ -13,6 +13,7 @@
   var inline = window.WB.inline;
   var E = window.WB.esc;
   var Store = window.WB.Store;
+  var Cloud = window.WB.Cloud;
 
   var TYPE_LABEL = { knowledge: '知识点', code: '代码示例', pitfall: '易错点', formula: '公式' };
   var QTYPE_LABEL = { single: '单选', blank: '填空', judge: '判断', short: '简答' };
@@ -61,7 +62,13 @@
 
   var COURSES = (window.WB_RAW || []).map(normalizeCourse);
   var courseMap = {};
-  COURSES.forEach(function (c) { courseMap[c.id] = c; });
+  var CHAPTER_META = {};
+  COURSES.forEach(function (c) {
+    courseMap[c.id] = c;
+    c.chapters.forEach(function (ch) {
+      CHAPTER_META[ch.key] = { key: ch.key, course: c.id, courseName: c.name, num: ch.num, title: ch.title };
+    });
+  });
 
   /* ------------------------------------------------------------------ 工具函数 */
   function pad2(n) { return n < 10 ? '0' + n : String(n); }
@@ -196,8 +203,8 @@
     return '<section class="hero">' +
       '<div class="hero-copy">' +
         '<p class="eyebrow">408 · 个人复习工作台</p>' +
-        '<h1>笔记可改，题目可做，<br>进度都留在本机。</h1>' +
-        '<p class="lede">按王卓 / 王道章节组织四门课。每章一个页面：左边记笔记，右边刷题；所有改动即时保存到浏览器本地，不登录、不上传。</p>' +
+        '<h1>笔记写进 Git 仓库，<br>题目随刷随记。</h1>' +
+        '<p class="lede">按王卓 / 王道章节组织四门课。每章一个页面：左边记笔记，右边刷题。右上角「云端」连上 GitHub 后，笔记自动提交到仓库并在任意设备回显；未连接时暂存在本机浏览器。</p>' +
         '<div class="hero-actions">' +
           '<a class="btn btn-primary" href="' + cont.href + '">' + E(cont.label) + '</a>' +
           '<a class="btn" href="#/ds">从数据结构开始</a>' +
@@ -219,8 +226,8 @@
     '<section class="sec">' +
       '<div class="sec-head"><h2>怎么用</h2></div>' +
       '<div class="home-tips">' +
-        tip('自动保存', '笔记块的新增、编辑、排序、删除以及每道题的作答记录，都会立即写入 localStorage；刷新或关掉浏览器再回来仍在。') +
-        tip('导出与重置', '每章笔记可导出为 Markdown 文件；单题可以“重做本题”，整章作答可以一键重置，笔记也能恢复为种子内容。') +
+        tip('自动保存到仓库', '新增、编辑、排序、删除笔记块后立即保存；点右上角「☁ 云端」连上 GitHub 仓库（Token 只存在本机），每次修改都会提交到仓库 data/notes.json，换设备或清缓存后打开页面也会自动读回。') +
+        tip('导出与重置', '每章笔记可导出为 Markdown 文件；单题可以“重做本题”，整章作答可以一键重置；笔记“恢复默认”会恢复种子内容并从仓库移除本章自定义。') +
         tip('题目来源', '种子题目取自严蔚敏、唐朔飞、汤小丹、谢希仁教材的例题与课后题，以及 408 真题与 408-review；每题右上角标了来源，可继续补充。') +
       '</div>' +
     '</section>' +
@@ -355,10 +362,14 @@
   function notesPane(c, ch) {
     var blocks = Store.getBlocks(ch);
     var custom = Store.isCustom(ch);
+    var connected = Cloud && Cloud.isConnected();
+    var syncTxt = Cloud && Cloud.statusText ? Cloud.statusText() : '仅存本机';
     var html = '<div class="toolbar">' +
-      '<div class="toolbar-info">共 ' + blocks.length + ' 个笔记块 · 修改即时保存到本机' + (custom ? '（已自定义）' : '（种子内容）') + '</div>' +
+      '<div class="toolbar-info">共 ' + blocks.length + ' 个笔记块 · ' + (custom ? '已自定义' : '种子内容') +
+        ' · <span class="sync-state' + (connected ? ' on' : '') + '">' + E(syncTxt) + '</span></div>' +
       '<div class="toolbar-actions">' +
         '<button type="button" class="btn btn-sm btn-primary" data-act="add-open">＋ 新增块</button>' +
+        '<button type="button" class="btn btn-sm" data-act="push-notes" title="把本章笔记写入 GitHub 仓库；未连接时会打开连接窗口">☁ 存入仓库</button>' +
         '<button type="button" class="btn btn-sm" data-act="export-md">导出 Markdown</button>' +
         '<button type="button" class="btn btn-sm btn-plain" data-act="reset-notes"' + (custom ? '' : ' disabled') + ' title="丢弃自定义，恢复种子笔记">恢复默认</button>' +
       '</div>' +
@@ -513,6 +524,17 @@
   }
 
   /* ------------------------------------------------------------------ 笔记操作 */
+  function afterNoteSave(ch, ok, okMsg) {
+    if (ok && Cloud && Cloud.isConnected()) {
+      Cloud.pushChapter(ch.key);
+      toast(okMsg + '，正在写入 GitHub…');
+    } else if (ok) {
+      toast(okMsg + '（仅存在本机，点右上角「云端」可写入仓库）');
+    } else {
+      toast(okMsg + '（浏览器禁用了本地存储，刷新后会丢失）');
+    }
+  }
+
   function handleAdd(form) {
     var ch = currentRoute.chapter;
     var content = form.querySelector('#add-content').value;
@@ -525,7 +547,7 @@
     var ok = Store.saveBlocks(ch, blocks);
     ui.adding = false;
     refresh();
-    toast(ok ? '已新增并保存到本机' : '已新增（浏览器禁用了本地存储，刷新后会丢失）');
+    afterNoteSave(ch, ok, '已新增并保存');
   }
 
   function handleEdit(form) {
@@ -543,7 +565,7 @@
     var ok = Store.saveBlocks(ch, blocks);
     ui.editing = null;
     refresh();
-    toast(ok ? '已保存修改' : '已修改（浏览器禁用了本地存储，刷新后会丢失）');
+    afterNoteSave(ch, ok, '已保存修改');
   }
 
   function moveBlock(id, dir) {
@@ -553,8 +575,9 @@
     var j = idx + dir;
     if (idx < 0 || j < 0 || j >= blocks.length) return;
     var tmp = blocks[idx]; blocks[idx] = blocks[j]; blocks[j] = tmp;
-    Store.saveBlocks(ch, blocks);
+    var ok = Store.saveBlocks(ch, blocks);
     refresh();
+    afterNoteSave(ch, ok, '已调整顺序');
   }
 
   function deleteBlock(id) {
@@ -564,10 +587,10 @@
     if (!b) return;
     if (!window.confirm('删除笔记块「' + b.title + '」？删除后不可恢复。')) return;
     blocks = blocks.filter(function (x) { return x.id !== id; });
-    Store.saveBlocks(ch, blocks);
+    var ok = Store.saveBlocks(ch, blocks);
     if (ui.editing === id) ui.editing = null;
     refresh();
-    toast('已删除');
+    afterNoteSave(ch, ok, '已删除');
   }
 
   function exportChapter(c, ch) {
@@ -709,12 +732,28 @@
     if (act === 'move-up') { moveBlock(id, -1); return; }
     if (act === 'move-down') { moveBlock(id, 1); return; }
     if (act === 'reset-notes') {
-      if (!window.confirm('恢复默认将丢弃你对本章笔记的所有修改，确定恢复？')) return;
+      if (!window.confirm('恢复默认将丢弃你对本章笔记的所有修改' + (Cloud && Cloud.isConnected() ? '（GitHub 仓库里的本章笔记也会一并移除）' : '') + '，确定恢复？')) return;
       Store.resetBlocks(ch);
       ui.editing = null;
       ui.adding = false;
       refresh();
-      toast('已恢复为种子笔记');
+      if (Cloud && Cloud.isConnected()) {
+        Cloud.resetChapter(ch.key);
+        toast('已恢复为种子笔记，正在同步 GitHub…');
+      } else {
+        toast('已恢复为种子笔记');
+      }
+      return;
+    }
+    if (act === 'push-notes') {
+      if (!Cloud) return;
+      if (!Cloud.isConnected()) { Cloud.open(); return; }
+      Store.saveBlocks(ch, Store.getBlocks(ch));
+      refresh();
+      Cloud.pushChapter(ch.key).then(function (ok) {
+        toast(ok ? '本章笔记已写入 GitHub 仓库' : '写入 GitHub 失败，点右上角「云端」查看原因');
+        refresh();
+      });
       return;
     }
     if (act === 'export-md') {
@@ -768,4 +807,14 @@
   }
   if (!location.hash) location.replace('#/');
   renderRoute();
+
+  // 云端笔记：从 GitHub 仓库读回 data/notes.json，读完后重绘当前页
+  if (Cloud && Cloud.load) {
+    Cloud.init(function () {
+      // 正在编辑表单时不要重绘，避免把未保存的草稿冲掉
+      if (ui.adding || ui.editing) { updateChrome(); return; }
+      paint();
+    }, CHAPTER_META);
+    Cloud.load();
+  }
 })();

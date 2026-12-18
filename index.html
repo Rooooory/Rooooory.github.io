@@ -3,42 +3,78 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>408 复习站 · 笔记 + 习题</title>
-  <meta name="description" content="408 个人复习单页应用：四科章节笔记可增删改，例题与课后习题可作答，数据保存在本机浏览器。">
-  <link rel="stylesheet" href="css/style.css">
+  <title>Rooooory🚀blog · 408 复习站</title>
+  <meta name="description" content="408 复习站：四科章节笔记可增删改，例题与课后习题可作答，数据保存在本机浏览器。">
+  <meta name="theme-color" content="#A31F34">
+  <link rel="icon" type="image/svg+xml" href="/images/redefine-favicon.svg">
+  <script>
+    (function () {
+      var KEY = 'REDEFINE-THEME-STATUS';
+      var dark = false;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) dark = !!JSON.parse(raw).isDark;
+        else dark = matchMedia('(prefers-color-scheme: dark)').matches;
+      } catch (e) {}
+      var r = document.documentElement;
+      r.classList.add(dark ? 'dark' : 'light');
+      r.style.colorScheme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="stylesheet" href="study/style.css">
 </head>
 <body data-subject="">
-  <header class="topbar">
-    <div class="wrap topbar-in">
+  <div class="bg-fixed" aria-hidden="true">
+    <img class="bg-light" src="/images/yeqi.gif" alt="">
+    <img class="bg-dark" src="/images/gir_rain.jpg" alt="">
+  </div>
+
+  <header class="navbar" id="navbar">
+    <div class="navbar-in">
       <a class="brand" href="#/" aria-label="返回首页">
-        <span class="brand-mark">408</span>
-        <span class="brand-name">复习站</span>
+        <span class="brand-name">Rooooory <span class="brand-emoji">🚀</span> 408</span>
       </a>
       <nav class="topnav" aria-label="科目导航">
+        <a href="#/" data-nav="home">首页</a>
         <a href="#/ds" data-nav="ds">数据结构</a>
         <a href="#/co" data-nav="co">计组</a>
         <a href="#/os" data-nav="os">操作系统</a>
         <a href="#/cn" data-nav="cn">计网</a>
+        <a class="topnav-plain" href="/archives">归档</a>
       </nav>
-      <a class="hdr-stat" id="hdr-progress" href="#/" title="总体刷题进度">已刷 0 / 0</a>
+      <div class="nav-right">
+        <a class="hdr-stat" id="hdr-progress" href="#/" title="总体刷题进度">已刷 0 / 0</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="切换深浅色">☾</button>
+      </div>
     </div>
   </header>
 
+  <section class="home-banner" id="home-banner">
+    <p class="banner-hello">Rooooory</p>
+    <h1 class="banner-title">408 复习站</h1>
+    <p class="banner-sub">笔记可改 · 题目可做 · 进度留在本机</p>
+    <a class="banner-down" href="#/ds">开始复习 <span aria-hidden="true">↓</span></a>
+  </section>
+
   <main id="app" class="wrap app"></main>
 
-  <footer class="foot wrap">
-    <span>笔记与作答保存在当前浏览器的 localStorage，清除站点数据会一并清空。</span>
-    <span>种子题目来源：严蔚敏 / 唐朔飞 / 汤小丹 / 谢希仁教材例题与课后题、408 真题及 408-review。</span>
+  <footer class="foot">
+    <div class="foot-in">
+      <span class="foot-copy">© 2022 – 2026 <a href="#/">Rooooory</a> · 408 复习站</span>
+      <span>笔记与作答保存在当前浏览器的 localStorage，清除站点数据会一并清空。</span>
+      <span>种子题目来源：严蔚敏 / 唐朔飞 / 汤小丹 / 谢希仁教材例题与课后题、408 真题及 408-review。</span>
+    </div>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/md.js"></script>
-  <script src="js/store.js"></script>
-  <script src="js/data-ds.js"></script>
-  <script src="js/data-co.js"></script>
-  <script src="js/data-os.js"></script>
-  <script src="js/data-cn.js"></script>
-  <script src="js/app.js"></script>
+  <script src="study/js/theme.js"></script>
+  <script src="study/js/md.js"></script>
+  <script src="study/js/store.js"></script>
+  <script src="study/js/data-ds.js"></script>
+  <script src="study/js/data-co.js"></script>
+  <script src="study/js/data-os.js"></script>
+  <script src="study/js/data-cn.js"></script>
+  <script src="study/js/app.js"></script>
 </body>
 </html>

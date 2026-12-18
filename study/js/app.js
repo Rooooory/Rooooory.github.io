@@ -624,14 +624,15 @@
     var el = document.getElementById('hdr-progress');
     if (el) el.textContent = '已刷 ' + o.answered + ' / ' + o.total;
 
-    var active = currentRoute && currentRoute.course ? currentRoute.course : '';
-    var links = document.querySelectorAll('.topnav a');
+    var active = currentRoute ? (currentRoute.course || (currentRoute.name === 'home' ? 'home' : '')) : '';
+    document.body.setAttribute('data-view', currentRoute ? currentRoute.name : '');
+    var links = document.querySelectorAll('.topnav a[data-nav]');
     for (var i = 0; i < links.length; i++) {
       var on = links[i].getAttribute('data-nav') === active;
       links[i].classList.toggle('on', on);
     }
 
-    var title = '408 复习站 · 笔记 + 习题';
+    var title = '408 复习站 · Rooooory🚀blog';
     if (currentRoute && currentRoute.name === 'subject') {
       title = courseMap[currentRoute.course].name + ' · 408 复习站';
     } else if (currentRoute && currentRoute.name === 'chapter') {

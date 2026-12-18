@@ -133,9 +133,8 @@ p { margin: 0; }
   object-fit: cover;
   transition: opacity .3s ease, filter .3s ease;
 }
-.bg-fixed .bg-dark { display: none; }
-html.dark .bg-fixed .bg-light { display: none; }
-html.dark .bg-fixed .bg-dark { display: block; }
+.bg-fixed .bg-img { display: block; }
+html.dark .bg-fixed .bg-img { filter: brightness(.72) saturate(.92); }
 .bg-fixed::after {
   content: "";
   position: absolute;

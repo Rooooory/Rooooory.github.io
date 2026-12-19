@@ -431,23 +431,63 @@
     return { list: ch.examples, empty: '本章暂无例题。', note: ch.examples.length + ' 题 · 带解析，先自己推一遍再展开' };
   }
 
+  var EX_PAGE_SIZE = 10;
+
+  /** 页码序列：1 … 当前±2 … 末页 */
+  function exPageNums(cur, total) {
+    var arr = [];
+    for (var i = 1; i <= total; i++) {
+      if (i === 1 || i === total || Math.abs(i - cur) <= 2) arr.push(i);
+      else if (arr[arr.length - 1] !== 'gap') arr.push('gap');
+    }
+    return arr;
+  }
+
   function exPaneBody(ch) {
     var page = ui.exPage || 'example';
     if (!EX_PAGES.some(function (p) { return p.key === page; })) page = 'example';
     var info = exGroupInfo(ch, page);
+    var total = info.list.length;
+    var pages = Math.max(1, Math.ceil(total / EX_PAGE_SIZE));
+    var cur = ui.exPageIdx && ui.exPageIdx[page] ? ui.exPageIdx[page] : 1;
+    if (cur > pages) cur = pages;
+    if (cur < 1) cur = 1;
+    if (!ui.exPageIdx) ui.exPageIdx = {};
+    ui.exPageIdx[page] = cur;
+    var start = (cur - 1) * EX_PAGE_SIZE;
+    var slice = info.list.slice(start, start + EX_PAGE_SIZE);
+
     var tabs = EX_PAGES.map(function (p) {
       var n = exGroupInfo(ch, p.key).list.length;
       var on = p.key === page;
       return '<button type="button" class="ex-page' + (on ? ' on' : '') + '" role="tab" aria-selected="' + on + '" data-act="ex-page" data-page="' + p.key + '">' +
         p.label + '<span class="ex-page-n">' + n + '</span></button>';
     }).join('');
+
+    var note = info.note + (pages > 1 ? ' · 第 ' + cur + ' / ' + pages + ' 页' : '');
+
+    var pager = '';
+    if (pages > 1) {
+      var nums = exPageNums(cur, pages).map(function (n) {
+        if (n === 'gap') return '<span class="ex-pg-gap">…</span>';
+        return '<button type="button" class="ex-pg-num' + (n === cur ? ' on' : '') + '" data-act="ex-gopage" data-page="' + n + '"' +
+          (n === cur ? ' aria-current="page"' : '') + ' aria-label="第 ' + n + ' 页">' + n + '</button>';
+      }).join('');
+      pager = '<nav class="ex-pages" aria-label="题目翻页">' +
+        '<button type="button" class="ex-pg-btn" data-act="ex-gopage" data-page="' + (cur - 1) + '"' + (cur <= 1 ? ' disabled' : '') + '>← 上一页</button>' +
+        '<span class="ex-pg-nums">' + nums + '</span>' +
+        '<button type="button" class="ex-pg-btn" data-act="ex-gopage" data-page="' + (cur + 1) + '"' + (cur >= pages ? ' disabled' : '') + '>下一页 →</button>' +
+      '</nav>';
+    }
+
     return '<div class="ex-pager">' +
         '<div class="ex-pager-tabs" role="tablist" aria-label="习题分类">' + tabs + '</div>' +
-        '<span class="ex-pager-note">' + E(info.note) + '</span>' +
+        '<span class="ex-pager-note">' + E(note) + '</span>' +
       '</div>' +
       '<div class="ex-page-list" role="tabpanel">' +
-        (info.list.length ? info.list.map(qCard).join('') : '<div class="empty">' + E(info.empty) + '</div>') +
-      '</div>';
+        (total ? slice.map(qCard).join('') : '<div class="empty">' + E(info.empty) + '</div>') +
+      '</div>' +
+      pager;
   }
 
   function exPane(c, ch) {
@@ -688,7 +728,7 @@
 
   /* ------------------------------------------------------------------ 路由与渲染 */
   var currentRoute = null;
-  var ui = { adding: false, editing: null, exPage: 'example' };
+  var ui = { adding: false, editing: null, exPage: 'example', exPageIdx: {} };
 
   function parseRoute() {
     var h = String(location.hash || '').replace(/^#\/?/, '').split('?')[0];
@@ -749,6 +789,7 @@
     ui.adding = false;
     ui.editing = null;
     ui.exPage = 'example';
+    ui.exPageIdx = {};
     document.body.setAttribute('data-subject', currentRoute.course || '');
     paint();
     window.scrollTo(0, 0);
@@ -778,6 +819,21 @@
       var pane = document.getElementById('ex-pane');
       if (pane) pane.innerHTML = exPaneBody(ch);
       else refresh();
+      return;
+    }
+    if (act === 'ex-gopage') {
+      var target = parseInt(t.getAttribute('data-page'), 10);
+      if (!ch || !target) return;
+      var pane2 = document.getElementById('ex-pane');
+      if (!pane2) return;
+      ui.exPageIdx[ui.exPage || 'example'] = target;
+      pane2.innerHTML = exPaneBody(ch);
+      // 翻页后回到题目区顶部（若已滚过页签）
+      var bar = pane2.querySelector('.ex-pager');
+      if (bar) {
+        var top = bar.getBoundingClientRect().top + (window.pageYOffset || 0) - 72;
+        if ((window.pageYOffset || 0) > top) window.scrollTo(0, top);
+      }
       return;
     }
     if (act === 'add-open') {

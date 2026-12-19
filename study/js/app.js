@@ -410,6 +410,46 @@
   }
 
   /* ------------------------------------------------------------------ 习题面板 */
+  var EX_PAGES = [
+    { key: 'example', label: '例题' },
+    { key: 'homework', label: '课后习题' },
+    { key: 'exam', label: '历年真题' }
+  ];
+
+  function exGroupInfo(ch, page) {
+    if (page === 'homework') {
+      return { list: ch.homework, empty: '本章暂无课后习题。', note: ch.homework.length + ' 题 · 提交后才能看解析' };
+    }
+    if (page === 'exam') {
+      var exam = ch.exam || [];
+      return {
+        list: exam,
+        empty: '本章暂无仓库真题文档，题库每周同步一次后自动出现。',
+        note: exam.length ? exam.length + ' 题 · 2009—2026 统考真题 · 提交后显示解析 · 每周自动同步' : '本章暂无仓库真题'
+      };
+    }
+    return { list: ch.examples, empty: '本章暂无例题。', note: ch.examples.length + ' 题 · 带解析，先自己推一遍再展开' };
+  }
+
+  function exPaneBody(ch) {
+    var page = ui.exPage || 'example';
+    if (!EX_PAGES.some(function (p) { return p.key === page; })) page = 'example';
+    var info = exGroupInfo(ch, page);
+    var tabs = EX_PAGES.map(function (p) {
+      var n = exGroupInfo(ch, p.key).list.length;
+      var on = p.key === page;
+      return '<button type="button" class="ex-page' + (on ? ' on' : '') + '" role="tab" aria-selected="' + on + '" data-act="ex-page" data-page="' + p.key + '">' +
+        p.label + '<span class="ex-page-n">' + n + '</span></button>';
+    }).join('');
+    return '<div class="ex-pager">' +
+        '<div class="ex-pager-tabs" role="tablist" aria-label="习题分类">' + tabs + '</div>' +
+        '<span class="ex-pager-note">' + E(info.note) + '</span>' +
+      '</div>' +
+      '<div class="ex-page-list" role="tabpanel">' +
+        (info.list.length ? info.list.map(qCard).join('') : '<div class="empty">' + E(info.empty) + '</div>') +
+      '</div>';
+  }
+
   function exPane(c, ch) {
     var s = chapterStats(ch);
     var pct = s.total ? Math.round(s.answered / s.total * 100) : 0;
@@ -426,16 +466,7 @@
     var bankTxt = Bank && Bank.statusText ? Bank.statusText() : '';
     html += '<p class="ex-bank" id="bank-state">' + E(bankTxt) + '</p>';
 
-    html += '<div class="group-head"><h2>例题</h2><span class="sec-note">' + ch.examples.length + ' 题 · 带解析，先自己推一遍再展开</span></div>';
-    html += ch.examples.length ? ch.examples.map(qCard).join('') : '<div class="empty">本章暂无例题。</div>';
-
-    html += '<div class="group-head"><h2>课后习题</h2><span class="sec-note">' + ch.homework.length + ' 题 · 提交后才能看解析</span></div>';
-    html += ch.homework.length ? ch.homework.map(qCard).join('') : '<div class="empty">本章暂无课后习题。</div>';
-
-    var exam = ch.exam || [];
-    html += '<div class="group-head" id="exam-head"><h2>历年真题</h2><span class="sec-note">' +
-      (exam.length ? exam.length + ' 题 · 2009—2026 统考真题 · 提交后显示解析 · 每周自动同步' : '本章暂无仓库真题') + '</span></div>';
-    html += exam.length ? exam.map(qCard).join('') : '<div class="empty">本章暂无仓库真题文档，题库每周同步一次后自动出现。</div>';
+    html += '<div id="ex-pane">' + exPaneBody(ch) + '</div>';
     return html;
   }
 
@@ -657,7 +688,7 @@
 
   /* ------------------------------------------------------------------ 路由与渲染 */
   var currentRoute = null;
-  var ui = { adding: false, editing: null };
+  var ui = { adding: false, editing: null, exPage: 'example' };
 
   function parseRoute() {
     var h = String(location.hash || '').replace(/^#\/?/, '').split('?')[0];
@@ -717,6 +748,7 @@
     currentRoute = parseRoute();
     ui.adding = false;
     ui.editing = null;
+    ui.exPage = 'example';
     document.body.setAttribute('data-subject', currentRoute.course || '');
     paint();
     window.scrollTo(0, 0);
@@ -739,6 +771,15 @@
     var id = t.getAttribute('data-id');
     var ch = currentRoute && currentRoute.name === 'chapter' ? currentRoute.chapter : null;
 
+    if (act === 'ex-page') {
+      var pg = t.getAttribute('data-page');
+      if (!ch || !pg || pg === ui.exPage) return;
+      ui.exPage = pg;
+      var pane = document.getElementById('ex-pane');
+      if (pane) pane.innerHTML = exPaneBody(ch);
+      else refresh();
+      return;
+    }
     if (act === 'add-open') {
       ui.adding = true;
       ui.editing = null;

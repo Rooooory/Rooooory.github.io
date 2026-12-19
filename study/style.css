@@ -781,6 +781,24 @@ body[data-view="chapter"] .app { padding-top: 92px; }
 .ex-page.on .ex-page-n { background: rgba(255, 255, 255, .22); color: #fff; }
 .ex-pager-note { font-size: 12.5px; color: var(--muted); }
 .ex-page-list > :last-child { margin-bottom: 0; }
+.ex-pages { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 16px 0 6px; }
+.ex-pg-btn, .ex-pg-num {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font: inherit; font-size: 13px; font-weight: 650;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.ex-pg-btn { padding: 6px 13px; }
+.ex-pg-btn:hover:not(:disabled), .ex-pg-num:hover { color: var(--ink); border-color: var(--primary); }
+.ex-pg-btn:disabled { opacity: .42; cursor: default; }
+.ex-pg-nums { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.ex-pg-num { min-width: 32px; height: 32px; padding: 0 9px; font-variant-numeric: tabular-nums; }
+.ex-pg-num.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.ex-pg-gap { align-self: center; color: var(--muted); padding: 0 2px; }
+.ex-pg-btn:focus-visible, .ex-pg-num:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .chapter-layout > * { min-width: 0; }
 .group-head { flex-wrap: wrap; }
 .group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 22px 0 10px; }

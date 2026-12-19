@@ -754,6 +754,33 @@ body[data-view="chapter"] .app { padding-top: 92px; }
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
+.ex-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 0 0 12px; }
+.ex-pager-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.ex-page {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font: inherit; font-size: 13.5px; font-weight: 650;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.ex-page:hover { color: var(--ink); border-color: var(--primary); }
+.ex-page.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.ex-page:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.ex-page-n {
+  font-size: 11.5px; font-weight: 650;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.ex-page.on .ex-page-n { background: rgba(255, 255, 255, .22); color: #fff; }
+.ex-pager-note { font-size: 12.5px; color: var(--muted); }
+.ex-page-list > :last-child { margin-bottom: 0; }
 .chapter-layout > * { min-width: 0; }
 .group-head { flex-wrap: wrap; }
 .group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 22px 0 10px; }

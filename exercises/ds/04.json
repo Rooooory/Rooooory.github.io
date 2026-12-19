@@ -1,0 +1,133 @@
+{
+  "course": "ds",
+  "courseName": "数据结构",
+  "chapter": 4,
+  "chapterTitle": "串、数组和广义表",
+  "updatedAt": "2026-12-19T02:32:03Z",
+  "sources": [
+    "教材例题与课后习题",
+    "408 统考历年真题（2009—2026）"
+  ],
+  "examples": [
+    {
+      "id": "ds4-ex1",
+      "type": "single",
+      "stem": "模式串 P = \"aaab\" 的 next 数组（下标从 1 开始，next[1] = 0）为（　）。",
+      "options": [
+        "0, 1, 2, 3",
+        "0, 1, 1, 1",
+        "0, 1, 2, 1",
+        "0, 0, 1, 2"
+      ],
+      "answer": 0,
+      "analysis": "next[1] = 0，next[2] = 1；j = 3 时前缀 \"a\" 等于后缀 \"a\"，next[3] = 2；j = 4 时前缀 \"aa\" 等于后缀 \"aa\"，next[4] = 3。",
+      "source": "408 基础题 · 串"
+    },
+    {
+      "id": "ds4-ex2",
+      "type": "blank",
+      "stem": "二维数组 A[10][20] 按行优先存储，每个元素占 2 个字节，起始地址 Loc(A[0][0]) = 100，则 Loc(A[5][8]) = ___。",
+      "answer": "316",
+      "alt": [
+        "316"
+      ],
+      "analysis": "行优先每行 20 个元素：Loc = 100 + (5 × 20 + 8) × 2 = 100 + 108 × 2 = 316。",
+      "source": "严蔚敏教材例题 · 第4章"
+    },
+    {
+      "id": "ds4-ex3",
+      "type": "judge",
+      "stem": "KMP 算法的时间复杂度为 O(n + m)，其中 n 为主串长度，m 为模式串长度。",
+      "answer": true,
+      "analysis": "求 next 数组 O(m)，匹配过程主串指针不回退 O(n)，合计 O(n + m)；空间复杂度 O(m)。",
+      "source": "408-review · 串"
+    }
+  ],
+  "homework": [
+    {
+      "id": "ds4-hw1",
+      "type": "single",
+      "stem": "广义表 L = ((a, b), (c, (d, e))) 的长度和深度分别为（　）。",
+      "options": [
+        "2 和 3",
+        "2 和 2",
+        "3 和 2",
+        "3 和 3"
+      ],
+      "answer": 0,
+      "analysis": "长度看最外层元素个数：最外层有 (a, b) 和 (c, (d, e)) 共 2 个。深度看括号最大嵌套层数：外层 1 层，(c, (d, e)) 算第 2 层，(d, e) 算第 3 层，故深度为 3。",
+      "source": "严蔚敏教材课后题 · 第4章"
+    },
+    {
+      "id": "ds4-hw2",
+      "type": "blank",
+      "stem": "长度为 n 的串，其非空子串（按位置区分）的个数为___。",
+      "answer": "n(n+1)/2",
+      "alt": [
+        "n(n+1)/2",
+        "n(n+1)/2个",
+        "n(n+1)÷2"
+      ],
+      "analysis": "长度为 1 的子串有 n 个，长度为 2 的有 n-1 个，……，长度为 n 的有 1 个，合计 n + (n-1) + … + 1 = n(n+1)/2。",
+      "source": "408 真题 · 串"
+    },
+    {
+      "id": "ds4-hw3",
+      "type": "short",
+      "stem": "简述 KMP 中 nextval 数组相对 next 数组的改进思路，并以 P = \"aaaab\" 为例说明。",
+      "answer": "next 数组在某些情况下会把模式串指针退回到相同的字符上，导致必然失配的多余比较。nextval 在递推时检查：若 p[j] == p[next[j]]，说明退回去的字符与本字符相同，再次比较必然失配，于是直接令 nextval[j] = nextval[next[j]]，跳过无效比较；否则 nextval[j] = next[j]。\n例：P = \"aaaab\"，next = 0, 1, 2, 3, 4；nextval = 0, 0, 0, 0, 4。",
+      "analysis": "推导 P = \"aaaab\"：nextval[1] = 0；j = 2 时 p[2] = a 与 p[next[2]] = p[1] = a 相同，nextval[2] = nextval[1] = 0；同理 j = 3、4 都为 0；j = 5 时 p[5] = b 与 p[4] = a 不同，nextval[5] = next[5] = 4。",
+      "source": "408 真题 · 串"
+    }
+  ],
+  "exam": [
+    {
+      "id": "ds4-z2015-8",
+      "type": "single",
+      "year": 2015,
+      "no": 8,
+      "stem": "已知字符串 s 为 “abaabaabacacaabaabcc”，模式串 t 为 “abaabc”。采用 KMP 算法进行匹配，第一次出现“失配”（s[i] ≠ t[j]）时，i = j = 5，则下次开始匹配时，i 和 j 的值分别是（）。",
+      "options": [
+        "i = 1, j = 0",
+        "i = 5, j = 0",
+        "i = 5, j = 2",
+        "i = 6, j = 2"
+      ],
+      "answer": 2,
+      "analysis": "**考点**：KMP 第一次失配时 i = j = 5，下次匹配开始时的 i、j\n\n**推导**：\n1. 模式串 abaabc 的 next（0 起）= −1, 0, 0, 1, 1, 2\n2. KMP 失配时主串 i 不变，j=next[5]=2\n3. → i = 5、j = 2 → **C**\n\n**易错**：\n- A、B：主串指针回退或 j 归零是朴素匹配的做法",
+      "source": "2015 年 408 真题 · 第 8 题"
+    },
+    {
+      "id": "ds4-z2019-9",
+      "type": "single",
+      "year": 2019,
+      "no": 9,
+      "stem": "设主串 T=“abaabaabcabaabc”，模式串 S=“abaabc”，采用 KMP 算法进行模式匹配，到匹配成功时为止，在匹配过程中进行的单个字符间的比较次数是（）。",
+      "options": [
+        "9",
+        "10",
+        "12",
+        "15"
+      ],
+      "answer": 1,
+      "analysis": "**考点**：主串 abaabaabcabaabc、模式串 abaabc，KMP 到匹配成功的字符比较次数\n\n**推导**：\n1. next = −1, 0, 0, 1, 1, 2\n2. 第 1 趟：比 s[0..5] 共 6 次，s[5] = a ≠ c 失配，j = next[5] = 2\n3. 第 2 趟：从 s[5] 对 t[2] 比到 s[8] 对 t[5]，共 4 次，匹配成功\n4. 合计 6+4=10 次 → **B**",
+      "source": "2019 年 408 真题 · 第 9 题"
+    },
+    {
+      "id": "ds4-z2024-6",
+      "type": "single",
+      "year": 2024,
+      "no": 6,
+      "stem": "KMP 算法使用修正后的 next 数组进行模式匹配，模式串 S = “aabaab”，当主串中某字符与 S 中某字符失去配对时，S 将向右滑动的最长距离是（）",
+      "options": [
+        "5",
+        "4",
+        "3",
+        "2"
+      ],
+      "answer": 0,
+      "analysis": "**考点**：用 nextval 匹配模式串 aabaab，失配时向右滑动的最长距离\n\n**推导**：\n1. aabaab：next = −1, 0, 1, 0, 1, 2\n2. nextval = −1, −1, 1, −1, −1, 1（t[j] 与 t[next[j]] 相同就继续往前取）\n3. 右滑距离 j-nextval[j]：1, 2, 1, 4, **5**, 4，最大 5 → **A**",
+      "source": "2024 年 408 真题 · 第 6 题"
+    }
+  ]
+}

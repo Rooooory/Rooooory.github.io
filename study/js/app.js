@@ -14,6 +14,7 @@
   var E = window.WB.esc;
   var Store = window.WB.Store;
   var Cloud = window.WB.Cloud;
+  var Bank = window.WB.Bank;
 
   var TYPE_LABEL = { knowledge: '知识点', code: '代码示例', pitfall: '易错点', formula: '公式' };
   var QTYPE_LABEL = { single: '单选', blank: '填空', judge: '判断', short: '简答' };
@@ -26,7 +27,7 @@
   function normQ(q, id, group, idx) {
     return {
       id: id,
-      label: (group === 'example' ? '例 ' : '练 ') + idx,
+      label: (group === 'example' ? '例 ' : group === 'exam' ? '真 ' : '练 ') + idx,
       group: group,
       type: q.type,
       stem: q.stem || '',
@@ -53,6 +54,7 @@
       });
       n.examples = (ch.examples || []).map(function (q, i) { return normQ(q, n.key + '-ex' + (i + 1), 'example', i + 1); });
       n.homework = (ch.homework || []).map(function (q, i) { return normQ(q, n.key + '-hw' + (i + 1), 'homework', i + 1); });
+      n.exam = [];
       n.all = n.examples.concat(n.homework);
       c.chapters.push(n);
       c.chapterMap[n.id] = n;
@@ -69,6 +71,28 @@
       CHAPTER_META[ch.key] = { key: ch.key, course: c.id, courseName: c.name, num: ch.num, title: ch.title };
     });
   });
+
+  /** 把仓库题库文档（exercises/<course>/<NN>.json）套到章节上：例题 / 课后习题 / 历年真题 */
+  function applyBank(docs) {
+    if (!docs) return;
+    COURSES.forEach(function (c) {
+      c.chapters.forEach(function (ch) {
+        var doc = docs[ch.key];
+        if (!doc) return;
+        var ex = doc.examples && doc.examples.length
+          ? doc.examples.map(function (q, i) { return normQ(q, q.id || (ch.key + '-ex' + (i + 1)), 'example', i + 1); })
+          : ch.examples;
+        var hw = doc.homework && doc.homework.length
+          ? doc.homework.map(function (q, i) { return normQ(q, q.id || (ch.key + '-hw' + (i + 1)), 'homework', i + 1); })
+          : ch.homework;
+        var z = (doc.exam || []).map(function (q, i) { return normQ(q, q.id || (ch.key + '-z' + (i + 1)), 'exam', i + 1); });
+        ch.examples = ex;
+        ch.homework = hw;
+        ch.exam = z;
+        ch.all = ex.concat(hw, z);
+      });
+    });
+  }
 
   /* ------------------------------------------------------------------ 工具函数 */
   function pad2(n) { return n < 10 ? '0' + n : String(n); }
@@ -204,7 +228,7 @@
       '<div class="hero-copy">' +
         '<p class="eyebrow">408 · 个人复习工作台</p>' +
         '<h1>笔记写进 Git 仓库，<br>题目随刷随记。</h1>' +
-        '<p class="lede">按王卓 / 王道章节组织四门课。每章一个页面：左边记笔记，右边刷题。右上角「云端」连上 GitHub 后，笔记自动提交到仓库并在任意设备回显；未连接时暂存在本机浏览器。</p>' +
+        '<p class="lede">按王卓 / 王道章节组织四门课。每章一个页面：左边记笔记，右边刷题。笔记连接 GitHub 后写进仓库 notes/，题目从仓库 exercises/ 读取（每章一个文档，含教材例题、课后习题和 2009—2026 统考真题，每周自动同步）。</p>' +
         '<div class="hero-actions">' +
           '<a class="btn btn-primary" href="' + cont.href + '">' + E(cont.label) + '</a>' +
           '<a class="btn" href="#/ds">从数据结构开始</a>' +
@@ -226,14 +250,14 @@
     '<section class="sec">' +
       '<div class="sec-head"><h2>怎么用</h2></div>' +
       '<div class="home-tips">' +
-        tip('自动保存到仓库', '新增、编辑、排序、删除笔记块后立即保存；点右上角「☁ 云端」连上 GitHub 仓库（Token 只存在本机），每次修改都会提交到仓库 data/notes.json，换设备或清缓存后打开页面也会自动读回。') +
+        tip('自动保存到仓库', '新增、编辑、排序、删除笔记块后立即保存；点右上角「☁ 云端」连上 GitHub 仓库（Token 只存在本机），每次修改都会提交为仓库里的章节文档 notes/<科目>/<章号>.json，换设备或清缓存后打开页面也会自动读回。') +
         tip('导出与重置', '每章笔记可导出为 Markdown 文件；单题可以“重做本题”，整章作答可以一键重置；笔记“恢复默认”会恢复种子内容并从仓库移除本章自定义。') +
-        tip('题目来源', '种子题目取自严蔚敏、唐朔飞、汤小丹、谢希仁教材的例题与课后题，以及 408 真题与 408-review；每题右上角标了来源，可继续补充。') +
+        tip('题库每周自动更新', '习题页的例题、课后习题、历年真题都从仓库 exercises/ 读取：每章一个 JSON 文档，仓库里的 GitHub Actions 每周一自动抓取 408-review 公开真题并同步，页面只拉取有变化的章节；作答记录仍只保存在本机浏览器。') +
       '</div>' +
     '</section>' +
 
     '<section class="sec">' +
-      '<div class="sec-head"><h2>配套外部题库</h2><span class="sec-note">想加题时从这里找原题，再按 data-*.js 的格式补进对应章节</span></div>' +
+      '<div class="sec-head"><h2>配套外部题库</h2><span class="sec-note">仓库题库已收录 408-review 历年真题；更多章节题可从这些站找</span></div>' +
       '<div class="home-tips">' +
         extTip('CodeBrick 教材题库', '严蔚敏、汤小丹、谢希仁、袁春风教材课后题，逐题带原书截图，适合基础阶段。', 'https://www.codebrick.tech/practice/textbooks') +
         extTip('408-review 复习网页', '26 章、127 个知识点、846 道真题，可在线按章练习与组卷，免登录。', 'https://xundaoke.github.io/408-review/') +
@@ -399,11 +423,19 @@
       '<button type="button" class="btn btn-sm btn-plain" data-act="reset-answers"' + (s.answered ? '' : ' disabled') + '>重置本章作答</button>' +
     '</div>';
 
+    var bankTxt = Bank && Bank.statusText ? Bank.statusText() : '';
+    html += '<p class="ex-bank" id="bank-state">' + E(bankTxt) + '</p>';
+
     html += '<div class="group-head"><h2>例题</h2><span class="sec-note">' + ch.examples.length + ' 题 · 带解析，先自己推一遍再展开</span></div>';
     html += ch.examples.length ? ch.examples.map(qCard).join('') : '<div class="empty">本章暂无例题。</div>';
 
     html += '<div class="group-head"><h2>课后习题</h2><span class="sec-note">' + ch.homework.length + ' 题 · 提交后才能看解析</span></div>';
     html += ch.homework.length ? ch.homework.map(qCard).join('') : '<div class="empty">本章暂无课后习题。</div>';
+
+    var exam = ch.exam || [];
+    html += '<div class="group-head" id="exam-head"><h2>历年真题</h2><span class="sec-note">' +
+      (exam.length ? exam.length + ' 题 · 2009—2026 统考真题 · 提交后显示解析 · 每周自动同步' : '本章暂无仓库真题') + '</span></div>';
+    html += exam.length ? exam.map(qCard).join('') : '<div class="empty">本章暂无仓库真题文档，题库每周同步一次后自动出现。</div>';
     return html;
   }
 
@@ -494,11 +526,11 @@
     html += '<div class="q-foot">';
     if (a) {
       html += '<button type="button" class="btn btn-sm" data-act="redo-q" data-id="' + E(q.id) + '">重做本题</button>' +
-        (q.group === 'homework' ? '<span class="ans-hint">已作答，可重做</span>' : '');
+        (q.group !== 'example' ? '<span class="ans-hint">已作答，可重做</span>' : '');
     } else {
       html += '<button type="button" class="btn btn-primary btn-sm" data-act="submit-q" data-id="' + E(q.id) + '">提交答案</button>';
       if (q.type === 'short') html += '<span class="ans-hint">提交后显示参考答案</span>';
-      else if (q.group === 'homework') html += '<span class="ans-hint">提交后显示解析</span>';
+      else if (q.group !== 'example') html += '<span class="ans-hint">提交后显示解析</span>';
     }
     html += '</div>';
 
@@ -816,5 +848,15 @@
       paint();
     }, CHAPTER_META);
     Cloud.load();
+  }
+
+  // 仓库题库：按 exercises/manifest.json 拉取每章题库文档，读到后重绘当前页
+  if (Bank && Bank.load) {
+    Bank.init(applyBank);
+    Bank.onChange(function () {
+      if (ui.adding || ui.editing) { updateChrome(); return; }
+      paint();
+    });
+    Bank.load();
   }
 })();

@@ -1,0 +1,289 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-19T02:32:03Z",
+  "generator": "scripts/sync-exercises.mjs",
+  "note": "每章一个文档：exercises/<course>/<NN>.json；页面按本清单的 updatedAt 只拉取变更章节。",
+  "sources": [
+    {
+      "id": "seeds",
+      "name": "教材例题与课后习题（站点种子题库）",
+      "count": 152
+    },
+    {
+      "id": "408review",
+      "name": "408 统考历年真题（2009—2026）",
+      "repo": "xundaoke/408-review",
+      "url": "https://github.com/xundaoke/408-review",
+      "site": "https://xundaoke.github.io/408-review/",
+      "license": "原创解析 CC BY-NC-SA 4.0；真题题干版权归原命题方，仅供学习交流",
+      "count": 838
+    }
+  ],
+  "totals": {
+    "examples": 65,
+    "homework": 87,
+    "exam": 838
+  },
+  "chapters": {
+    "ds1": {
+      "course": "ds",
+      "num": 1,
+      "title": "绪论",
+      "path": "exercises/ds/01.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 3,
+      "homework": 3,
+      "exam": 8
+    },
+    "ds2": {
+      "course": "ds",
+      "num": 2,
+      "title": "线性表",
+      "path": "exercises/ds/02.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 3,
+      "homework": 3,
+      "exam": 19
+    },
+    "ds3": {
+      "course": "ds",
+      "num": 3,
+      "title": "栈和队列",
+      "path": "exercises/ds/03.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 3,
+      "homework": 3,
+      "exam": 27
+    },
+    "ds4": {
+      "course": "ds",
+      "num": 4,
+      "title": "串、数组和广义表",
+      "path": "exercises/ds/04.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 3,
+      "homework": 3,
+      "exam": 3
+    },
+    "ds5": {
+      "course": "ds",
+      "num": 5,
+      "title": "树与二叉树",
+      "path": "exercises/ds/05.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 3,
+      "homework": 4,
+      "exam": 52
+    },
+    "ds6": {
+      "course": "ds",
+      "num": 6,
+      "title": "图",
+      "path": "exercises/ds/06.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 3,
+      "homework": 4,
+      "exam": 43
+    },
+    "ds7": {
+      "course": "ds",
+      "num": 7,
+      "title": "查找",
+      "path": "exercises/ds/07.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 3,
+      "homework": 3,
+      "exam": 41
+    },
+    "ds8": {
+      "course": "ds",
+      "num": 8,
+      "title": "排序",
+      "path": "exercises/ds/08.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 3,
+      "homework": 4,
+      "exam": 37
+    },
+    "co1": {
+      "course": "co",
+      "num": 1,
+      "title": "计算机系统概述",
+      "path": "exercises/co/01.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 2,
+      "homework": 3,
+      "exam": 19
+    },
+    "co2": {
+      "course": "co",
+      "num": 2,
+      "title": "数据的表示和运算",
+      "path": "exercises/co/02.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 3,
+      "homework": 4,
+      "exam": 43
+    },
+    "co3": {
+      "course": "co",
+      "num": 3,
+      "title": "存储系统",
+      "path": "exercises/co/03.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 3,
+      "homework": 3,
+      "exam": 45
+    },
+    "co4": {
+      "course": "co",
+      "num": 4,
+      "title": "指令系统",
+      "path": "exercises/co/04.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 2,
+      "homework": 3,
+      "exam": 34
+    },
+    "co5": {
+      "course": "co",
+      "num": 5,
+      "title": "中央处理器",
+      "path": "exercises/co/05.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 3,
+      "homework": 4,
+      "exam": 40
+    },
+    "co6": {
+      "course": "co",
+      "num": 6,
+      "title": "总线",
+      "path": "exercises/co/06.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 2,
+      "homework": 3,
+      "exam": 19
+    },
+    "co7": {
+      "course": "co",
+      "num": 7,
+      "title": "输入/输出系统",
+      "path": "exercises/co/07.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 2,
+      "homework": 4,
+      "exam": 30
+    },
+    "os1": {
+      "course": "os",
+      "num": 1,
+      "title": "系统概述",
+      "path": "exercises/os/01.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 2,
+      "homework": 3,
+      "exam": 30
+    },
+    "os2": {
+      "course": "os",
+      "num": 2,
+      "title": "进程与线程",
+      "path": "exercises/os/02.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 3,
+      "homework": 4,
+      "exam": 76
+    },
+    "os3": {
+      "course": "os",
+      "num": 3,
+      "title": "内存管理",
+      "path": "exercises/os/03.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 2,
+      "homework": 3,
+      "exam": 48
+    },
+    "os4": {
+      "course": "os",
+      "num": 4,
+      "title": "文件管理",
+      "path": "exercises/os/04.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 3,
+      "homework": 3,
+      "exam": 35
+    },
+    "os5": {
+      "course": "os",
+      "num": 5,
+      "title": "I/O 管理",
+      "path": "exercises/os/05.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 2,
+      "homework": 3,
+      "exam": 27
+    },
+    "cn1": {
+      "course": "cn",
+      "num": 1,
+      "title": "体系结构",
+      "path": "exercises/cn/01.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 2,
+      "homework": 3,
+      "exam": 15
+    },
+    "cn2": {
+      "course": "cn",
+      "num": 2,
+      "title": "物理层",
+      "path": "exercises/cn/02.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 2,
+      "homework": 3,
+      "exam": 18
+    },
+    "cn3": {
+      "course": "cn",
+      "num": 3,
+      "title": "数据链路层",
+      "path": "exercises/cn/03.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 2,
+      "homework": 3,
+      "exam": 40
+    },
+    "cn4": {
+      "course": "cn",
+      "num": 4,
+      "title": "网络层",
+      "path": "exercises/cn/04.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 2,
+      "homework": 3,
+      "exam": 45
+    },
+    "cn5": {
+      "course": "cn",
+      "num": 5,
+      "title": "传输层",
+      "path": "exercises/cn/05.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 2,
+      "homework": 4,
+      "exam": 26
+    },
+    "cn6": {
+      "course": "cn",
+      "num": 6,
+      "title": "应用层",
+      "path": "exercises/cn/06.json",
+      "updatedAt": "2026-12-19T02:32:03Z",
+      "examples": 2,
+      "homework": 4,
+      "exam": 18
+    }
+  }
+}

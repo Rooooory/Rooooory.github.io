@@ -1,0 +1,331 @@
+{
+  "course": "ds",
+  "courseName": "数据结构",
+  "chapter": 2,
+  "chapterTitle": "线性表",
+  "updatedAt": "2026-12-19T02:32:03Z",
+  "sources": [
+    "教材例题与课后习题",
+    "408 统考历年真题（2009—2026）"
+  ],
+  "examples": [
+    {
+      "id": "ds2-ex1",
+      "type": "single",
+      "stem": "在长度为 n 的顺序表中，插入一个元素平均需要移动的元素个数为（　）。",
+      "options": [
+        "n/2",
+        "(n-1)/2",
+        "(n+1)/2",
+        "n"
+      ],
+      "answer": 0,
+      "analysis": "插入位置共有 n+1 个。插入到第 i 个位置（1 ≤ i ≤ n+1）需移动 n-i+1 个元素，平均为 (n + (n-1) + … + 0)/(n+1) = n/2。删除时平均移动 (n-1)/2。",
+      "source": "408 真题 · 线性表"
+    },
+    {
+      "id": "ds2-ex2",
+      "type": "single",
+      "stem": "已知 p 指向单链表中某结点，要在 p 所指结点之后插入 s 所指结点，正确的语句序列是（　）。",
+      "options": [
+        "s->next = p->next; p->next = s;",
+        "p->next = s; s->next = p->next;",
+        "s->next = p; p->next = s;",
+        "p->next = s->next; s->next = p;"
+      ],
+      "answer": 0,
+      "analysis": "先让 s 接上 p 原来的后继，再让 p 指向 s。若先执行 p->next = s，再执行 s->next = p->next，会得到 s->next = s，链表断裂并成环。",
+      "source": "严蔚敏教材例题 · 第2章"
+    },
+    {
+      "id": "ds2-ex3",
+      "type": "short",
+      "stem": "单链表设置头结点的作用是什么？",
+      "answer": "统一空表与非空表、第一个结点与其它结点的操作：无论链表是否为空、插入删除的位置是不是第一个位置，操作都无需特殊处理；头结点不存数据，便于代码统一，也便于在表头插入删除。",
+      "analysis": "记忆：头结点让“第一个位置”不再是特殊情况。注意头结点不是首元结点，首元结点是第一个存数据的结点。",
+      "source": "严蔚敏教材例题 · 第2章"
+    }
+  ],
+  "homework": [
+    {
+      "id": "ds2-hw1",
+      "type": "blank",
+      "stem": "在长度为 n 的顺序表中删除第 i 个元素（1 ≤ i ≤ n），需要向前移动___个元素。",
+      "answer": "n-i",
+      "alt": [
+        "n-i",
+        "n−i"
+      ],
+      "analysis": "第 i 个元素后面的 n-i 个元素依次前移一位。",
+      "source": "严蔚敏教材课后题 · 第2章"
+    },
+    {
+      "id": "ds2-hw2",
+      "type": "single",
+      "stem": "不带头结点的单链表 head 为空的判定条件是（　）。",
+      "options": [
+        "head == NULL",
+        "head->next == NULL",
+        "head->next == head",
+        "head != NULL"
+      ],
+      "answer": 0,
+      "analysis": "不带头结点时 head 直接指向首元结点，为空即 head == NULL；带头结点时为空是 head->next == NULL。",
+      "source": "408-review · 线性表"
+    },
+    {
+      "id": "ds2-hw3",
+      "type": "short",
+      "stem": "从时间性能和空间性能两方面比较顺序表和链表。",
+      "answer": "时间：顺序表支持随机存取，按位序查找 O(1)；链表按位序查找 O(n)。插入删除：顺序表平均 O(n)（需移动元素）；链表在已知位置时为 O(1)（只改指针）。空间：顺序表需预先分配连续空间，可能浪费或溢出；链表动态分配，但每个结点有指针域的额外开销，存储密度低。",
+      "analysis": "按“查找 / 插入删除 / 空间 / 适用场景”四点展开，最后落到“查多改少用顺序表，频繁插入删除用链表”。",
+      "source": "严蔚敏教材课后题 · 第2章"
+    }
+  ],
+  "exam": [
+    {
+      "id": "ds2-z2009-42",
+      "type": "short",
+      "year": 2009,
+      "no": 42,
+      "stem": "已知一个带有表头结点的单链表，结点结构为：| data | link |\n假设该链表只给出了头指针 list。在不改变链表的前提下，请设计一个尽可能高效的算法，查找链表中倒数第 k 个位置上的结点（k 为正整数）。若查找成功，算法输出该结点的 data 域的值，并返回 1；否则，只返回 0。要求：\n(1) 描述算法的基本设计思想；\n(2) 描述算法的详细实现步骤；\n(3) 根据设计思想和实现步骤，采用程序设计语言描述算法（使用 C、C++ 或 Java 语言实现），关键之处请给出简要注释。",
+      "answer": "**(1) 基本设计思想**：设两个指针 p、q，开始都指向第一个结点。p 先沿链表走 k 步，之后 p、q 同步后移；p 走到表尾之后（NULL），q 正好指向倒数第 k 个结点。只扫描一遍。\n\n**(2) 实现步骤**：① count = 0，p、q 指向第一个结点；② 若 p 为空转 ⑤；③ 若 count < k，count 加 1，否则 q 后移；④ p 后移，转 ②；⑤ 若 count < k，查找失败返回 0，否则输出 q->data，返回 1。\n\n**(3) 算法实现**：\n\n```c\ntypedef struct LNode {\n    int data;\n    struct LNode *link;\n} LNode, *LinkList;\n\nint Search_k(LinkList list, int k) {\n    LNode *p = list->link, *q = list->link;  // 都指向第一个结点\n    int count = 0;\n    while (p != NULL) {\n        if (count < k) count++;   // 前 k 步只移动 p\n        else q = q->link;         // 之后 p、q 同步移动\n        p = p->link;\n    }\n    if (count < k) return 0;      // 表长不足 k\n    printf(\"%d\", q->data);\n    return 1;\n}\n```\n\n时间复杂度 O(n)，空间复杂度 O(1)。",
+      "analysis": "**考点**：带头结点单链表，一趟扫描找倒数第 k 个结点\n\n**提示**：\n- 一遍扫描满分 15 分；两遍扫描（先求表长再走 n−k+1 步）最高 10 分\n- k 大于表长要返回 0，别漏",
+      "source": "2009 年 408 真题 · 第 42 题"
+    },
+    {
+      "id": "ds2-z2010-42",
+      "type": "short",
+      "year": 2010,
+      "no": 42,
+      "stem": "设将 n ( n>1 ) 个整数存放到一维数组 R 中。试设计一个在时间和空间两方面都尽可能高效的算法。将 R 中保存的序列循环左移 p(0 变换为。要求：\n(1) 给出算法的基本设计思想。\n(2) 根据设计思想，采用 C 或 C++ 或 Java 语言描述，关键之处给出注释。\n(3) 说明你所设计算法的时间复杂度和空间复杂度。",
+      "answer": "**(1)** 把 R 看成 AB（A 为前 p 个元素，B 为后 n-p 个），目标是 BA。先逆置 A 得 A⁻¹B，再逆置 B 得 A⁻¹B⁻¹，最后整体逆置得 (A⁻¹B⁻¹)⁻¹=BA。\n\n```c\nvoid Reverse(int R[], int from, int to) {   // 逆置 R[from..to]\n    int temp;\n    for (int i = 0; i < (to - from + 1) / 2; i++) {\n        temp = R[from + i];\n        R[from + i] = R[to - i];\n        R[to - i] = temp;\n    }\n}\nvoid Converse(int R[], int n, int p) {\n    Reverse(R, 0, p - 1);     // 逆置 A\n    Reverse(R, p, n - 1);     // 逆置 B\n    Reverse(R, 0, n - 1);     // 整体逆置\n}\n```\n\n**(3)** 三次逆置分别为 O(p/2)、O((n-p)/2)、O(n/2)，时间复杂度 O(n)；只用了常数个辅助变量，空间复杂度 O(1)。",
+      "analysis": "**考点**：n 个整数的数组 R 循环左移 p 位，时间空间尽可能高效\n\n**提示**：\n- 借助大小为 p 的辅助数组也对：时间 O(n)、空间 O(p)，会扣一点分\n- 例：abcdefgh 左移 3 → cbadefgh → cbahgfed → defghabc",
+      "source": "2010 年 408 真题 · 第 42 题"
+    },
+    {
+      "id": "ds2-z2011-42",
+      "type": "short",
+      "year": 2011,
+      "no": 42,
+      "stem": "一个长度为 L（L ≥ 1）的升序序列 S ，处在第 ⌈L/2⌉ 个位置的数称为 S 的中位数。例如，若序列 S1 = (11,13,15,17,19)，则 S1 的中位数是 15 。两个序列的中位数是含它们所有元素的升序序列的中位数。例如，若序列 S2 = (2,4,6,8,20)，则 S1 和 S2 的中位数是 11 。现有两个等长的升序序列 A 和 B ，试设计一个在时间和空间两方面都尽可能高效的算法，找出两个序列 A 和 B 的中位数。要求：\n(1) 给出算法的基本设计思想。\n(2) 根据设计思想，采用 C 或 C++ 或 Java 语言描述，关键之处给出注释。\n(3) 说明你所设计算法的时间复杂度和空间复杂度。",
+      "answer": "**(1)** 分别求 A、B 的中位数 a、b：① 若 a=b，它就是所求中位数；② 若 a<b，舍弃 A 中较小的一半、B 中较大的一半；③ 若 a>b，舍弃 A 中较大的一半、B 中较小的一半。两次舍弃的长度相等。对保留的两个序列重复上述过程，直到两个序列都只剩一个元素，较小者就是中位数。\n\n```c\nint M_Search(int A[], int B[], int n) {\n    int s1 = 0, d1 = n - 1, m1, s2 = 0, d2 = n - 1, m2;  // 首、末、中位下标\n    while (s1 != d1 || s2 != d2) {\n        m1 = (s1 + d1) / 2;\n        m2 = (s2 + d2) / 2;\n        if (A[m1] == B[m2]) return A[m1];         // 情况 ①\n        if (A[m1] < B[m2]) {                      // 情况 ②\n            if ((s1 + d1) % 2 == 0) {             // 元素个数为奇数\n                s1 = m1; d2 = m2;                 // 保留中点\n            } else {                              // 元素个数为偶数\n                s1 = m1 + 1; d2 = m2;             // A 连中点一起舍去\n            }\n        } else {                                  // 情况 ③\n            if ((s2 + d2) % 2 == 0) {\n                d1 = m1; s2 = m2;\n            } else {\n                d1 = m1; s2 = m2 + 1;\n            }\n        }\n    }\n    return A[s1] < B[s2] ? A[s1] : B[s2];\n}\n```\n\n**(3)** 每轮两个序列都减半，时间复杂度 O(log₂ n)；空间复杂度 O(1)。",
+      "analysis": "**考点**：两个等长升序序列 A、B 的中位数，时间空间尽可能高效\n\n**提示**：\n- 偶数个时要多舍一个，保证两边舍掉的个数相等\n- 保底解法：归并到第 n 个元素停下，O(n) 时间也能拿大部分分",
+      "source": "2011 年 408 真题 · 第 42 题"
+    },
+    {
+      "id": "ds2-z2012-42",
+      "type": "short",
+      "year": 2012,
+      "no": 42,
+      "stem": "假定采用带头结点的单链表保存单词，当两个单词有相同的后缀时，则可共享相同的后缀存储空间，例如，“loading\" 和 “being” 的存储映像如下图所示。\nloadbeing^(s)tr1str2p设 str1 和 str2 分别指向两个单词所在单链表的头结点，链表结点结构为 | data | next |，请设计一个时间上尽可能高效的算法，找出由 str1 和 str2 所指向两个链表共同后缀的起始位置（如图中字符 i 所在的结点位置 p）。要求：\n1）给出算法的基本设计思想。\n2）根据设计思想，采用 C 或 C++ 或 Java 语言描述算法，关键之处给出注释。\n3）说明你所设计算法的时间复杂度。",
+      "answer": "**(1)** ① 分别求出两个链表的长度 m、n；② 让长链表的指针先走 |m-n| 步，使两链表尾部对齐；③ 两个指针同步后移，第一次指向同一个结点时，该结点就是共同后缀的起始位置。\n\n```c\ntypedef struct Node {\n    char data;\n    struct Node *next;\n} SNode;\n\nint listlen(SNode *head) {            // 求链表长度\n    int len = 0;\n    while (head->next != NULL) { len++; head = head->next; }\n    return len;\n}\nSNode *find_addr(SNode *str1, SNode *str2) {\n    int m = listlen(str1), n = listlen(str2);\n    SNode *p, *q;\n    for (p = str1; m > n; m--) p = p->next;   // 长链先走 m-n 步\n    for (q = str2; m < n; n--) q = q->next;   // 或 n-m 步\n    while (p->next != NULL && p->next != q->next) {\n        p = p->next;                          // 同步后移\n        q = q->next;\n    }\n    return p->next;                           // 共同后缀起点（无则为 NULL）\n}\n```\n\n**(3)** 时间复杂度 O(m+n)（或写 O(max(m,n))）。",
+      "analysis": "**考点**：两个单词链表共享后缀，找共同后缀的起始结点\n\n**提示**：\n- 比较的是**结点地址**（指针相等），不是字符相等\n- 时间超过 O(m+n)（如双重循环）最高 9 分",
+      "source": "2012 年 408 真题 · 第 42 题"
+    },
+    {
+      "id": "ds2-z2013-1",
+      "type": "single",
+      "year": 2013,
+      "no": 1,
+      "stem": "已知两个长度分别为 m 和 n 的升序链表，若将它们合并为一个长度为 m+n 的降序链表，则最坏情况下的时间复杂度是（）。",
+      "options": [
+        "O(n)",
+        "O(m×n)",
+        "O(min(m,n))",
+        "O(max(m,n))"
+      ],
+      "answer": 3,
+      "analysis": "**考点**：长 m、n 的两个升序链表合并为降序链表，最坏时间复杂度\n\n**解析**：每比较一次就确定一个结点（取较小者头插），最坏两表都比到最后，共 m+n 次 → O(m+n)=O(max(m,n)) → **D**。",
+      "source": "2013 年 408 真题 · 第 1 题"
+    },
+    {
+      "id": "ds2-z2013-41",
+      "type": "short",
+      "year": 2013,
+      "no": 41,
+      "stem": "已知一个整数序列 A=(a₀,a₁,…,a_(n−1)) ，其中\n0≤aᵢ若存在 a_(p1)=a_(p2)=⋯=a_(pm)=x 且 m>n/2 (0≤pₖ例如 A=(0,5,5,3,5,7,5,5) ，则 5 为主元素；又如 A=(0,5,5,3,5,1,5,7) ，则 A 中没有主元素。\n假设 A 中的 n 个元素保存在一个一维数组中，请设计一个尽可能高效的算法，找出 A 的主元素。若存在主元素，则输出该元素；否则输出 −1 。要求：\n(1) 给出算法的基本设计思想。\n(2) 根据设计思想，采用 C、C++ 或 Java 语言描述算法，关键之处给出注释。\n(3) 说明你所设计算法的时间复杂度和空间复杂度。",
+      "answer": "**(1)** 分两步。① 选候选：从前往后扫描，把第一个数存为候选 c、计数 1；遇到等于 c 的数计数加 1，不等则计数减 1；计数为 0 时，把下一个数换成新候选、计数重置为 1。② 再扫描一遍统计 c 的出现次数，大于 n/2 则 c 为主元素，否则没有主元素。\n\n```c\nint Majority(int A[], int n) {\n    int i, c, count = 1;          // c 为候选主元素\n    c = A[0];\n    for (i = 1; i < n; i++) {\n        if (A[i] == c) count++;   // 相同则计数加 1\n        else if (count > 0) count--;  // 不同则抵消一个\n        else { c = A[i]; count = 1; } // 计数为 0，换候选\n    }\n    if (count > 0)\n        for (i = count = 0; i < n; i++)   // 统计 c 真正的出现次数\n            if (A[i] == c) count++;\n    if (count > n / 2) return c;\n    else return -1;\n}\n```\n\n**(3)** 时间复杂度 O(n)，空间复杂度 O(1)。",
+      "analysis": "**考点**：找整数序列的主元素（出现次数 > n/2），不存在输出 −1\n\n**提示**：\n- O(n)、O(1) 满分；先排序再统计 O(nlog n) 最高约 9 分\n- 因为 0≤ aᵢ<n，也可以开计数数组 O(n) 空间，扣 1 分",
+      "source": "2013 年 408 真题 · 第 41 题"
+    },
+    {
+      "id": "ds2-z2015-41",
+      "type": "short",
+      "year": 2015,
+      "no": 41,
+      "stem": "用单链表保存 m 个整数，结点的结构为，且 ∣data∣≤n （ n 为正整数）。现要求设计一个时间复杂度尽可能高效的算法，对于链表中 data 的绝对值相等的结点，仅保留第一次出现的结点而删除其余绝对值相等的结点。例如，若给定的单链表 head 如下：\n21-15-15-715^(H)EAD则删除结点后的 head 为：\n21-15HEAD-7要求：\n(1) 给出算法的基本设计思想。\n(2) 使用 C 或 C++ 语言，给出单链表结点的数据类型定义。\n(3) 根据设计思想，采用 C 或 C++ 语言描述算法，关键之处给出注释。\n(4) 说明你所设计算法的时间复杂度和空间复杂度。",
+      "answer": "**(1)** 空间换时间：因为 |data|≤ n，开辅助数组 q[0..n]，初值全 0。从头扫描链表，若 q[|data|]=0，保留该结点并令 q[|data|]=1；否则删除该结点。只扫一遍。\n\n```c\ntypedef struct node {          // (2) 结点类型\n    int data;\n    struct node *link;\n} NODE, *PNODE;\n\nvoid func(PNODE h, int n) {      // (3)\n    PNODE p = h, r;\n    int *q, m;\n    q = (int *)malloc(sizeof(int) * (n + 1));\n    for (int i = 0; i < n + 1; i++) q[i] = 0;   // 初始化为 0\n    while (p->link != NULL) {\n        m = p->link->data > 0 ? p->link->data : -p->link->data;\n        if (q[m] == 0) {         // 第一次出现：保留\n            q[m] = 1;\n            p = p->link;\n        } else {                 // 重复出现：删除 p 的后继\n            r = p->link;\n            p->link = r->link;\n            free(r);\n        }\n    }\n    free(q);\n}\n```\n\n**(4)** 时间复杂度 O(m)，空间复杂度 O(n)。",
+      "analysis": "**考点**：单链表中 |data| 相等的结点只保留第一次出现的，时间尽可能高效\n\n**提示**：\n- 用 p 指向**待检查结点的前驱**，删除时才能改前驱的 link\n- 双重循环 O(m²) 也正确，但得分较低",
+      "source": "2015 年 408 真题 · 第 41 题"
+    },
+    {
+      "id": "ds2-z2016-1",
+      "type": "single",
+      "year": 2016,
+      "no": 1,
+      "stem": "已知表头元素为 c 的单链表在内存中的存储状态如下表所示。现将 f 存放于 1014H 处并插入单链表，若 f 在逻辑上位于 a 和 e 之间，则 a,e,f 的 “链接地址” 依次是（）。\na1010Hb100CHc1000HdNULLe1004H元素链接地址地址1000H1004H1008H100CH1010H1014H",
+      "options": [
+        "1010H，1014H，1004H",
+        "1010H，1004H，1014H",
+        "1014H，1010H，1004H",
+        "1014H，1004H，1010H"
+      ],
+      "answer": 3,
+      "analysis": "**考点**：按存储状态表，把 f（1014H）插到 a、e 之间后 a、e、f 的链接地址\n\n**推导**：\n1. 从 c 开始串：c(1008H) → a(1000H) → e(1010H) → b(1004H) → d(100CH) → NULL\n2. f 插到 a、e 之间：a 的链接改成 f 的地址 **1014H**；e 不变 **1004H**；f 指向 e **1010H** → **D**\n\n**易错**：\n- A：把 e 的链接也改了。e 在 f 后面，e 的后继还是 b",
+      "source": "2016 年 408 真题 · 第 1 题"
+    },
+    {
+      "id": "ds2-z2016-2",
+      "type": "single",
+      "year": 2016,
+      "no": 2,
+      "stem": "已知一个带有表头结点的双向循环链表 L，结点结构为 prev|data|next，prev 和 next 分别是指向其直接前驱和直接后继结点的指针。现要删除指针 p 所指的结点，正确的语句序列是（）。",
+      "options": [
+        "p->next->prev = p->prev; p->prev->next = p->prev; free(p);",
+        "p->next->prev = p->next; p->prev->next = p->next; free(p);",
+        "p->next->prev = p->next; p-> prev->next = p->prev; free(p);",
+        "p->next->prev = p->prev; p->prev->next = p->next; free(p);"
+      ],
+      "answer": 3,
+      "analysis": "**考点**：带头结点的双向循环链表删除 p 所指结点的语句序列\n\n**解析**：让 p 的后继的 prev 指向 p 的前驱：`p->next->prev = p->prev`；让 p 的前驱的 next 指向 p 的后继：`p->prev->next = p->next`；最后 `free(p)` → **D**。",
+      "source": "2016 年 408 真题 · 第 2 题"
+    },
+    {
+      "id": "ds2-z2018-41",
+      "type": "short",
+      "year": 2018,
+      "no": 41,
+      "stem": "给定一个含 n(n≥1) 个整数的数组，请设计一个在时间上尽可能高效的算法，找出数组中未出现的最小正整数。例如，数组-5, 3, 2, 3中未出现的最小正整数是 1；数组1, 2, 3中未出现的最小正整数是 4。要求：\n(1) 给出算法的基本设计思想。\n(2) 根据设计思想，采用 C 或 C++ 语言描述算法，关键之处给出注释。\n(3) 说明你所设计算法的时间复杂度和空间复杂度。",
+      "answer": "**(1)** 空间换时间。n 个数的答案只可能是 1∼ n+1。开标记数组 B[n] 初值全 0，B[i-1]=1 表示正整数 i 出现过。扫描 A：值在 1∼ n 之间就标记，其余（≤0 或 >n）跳过。再从左扫 B，第一个为 0 的位置 i 返回 i+1；全为 1 返回 n+1。\n\n```c\nint findMissMin(int A[], int n) {\n    int i, *B;\n    B = (int *)malloc(sizeof(int) * n);   // 标记数组\n    memset(B, 0, sizeof(int) * n);\n    for (i = 0; i < n; i++)\n        if (A[i] > 0 && A[i] <= n)        // 只标记 1~n 内的值\n            B[A[i] - 1] = 1;\n    for (i = 0; i < n; i++)               // 找第一个没出现的\n        if (B[i] == 0) break;\n    return i + 1;                         // 全都出现时 i = n，返回 n+1\n}\n```\n\n**(3)** 时间复杂度 O(n)，空间复杂度 O(n)。",
+      "analysis": "**考点**：数组中未出现的最小正整数，时间尽可能高效\n\n**提示**：\n- 先排序再找也对：O(nlog n)，扣分不多\n- 别忘了“全部出现”时返回 n+1",
+      "source": "2018 年 408 真题 · 第 41 题"
+    },
+    {
+      "id": "ds2-z2019-41",
+      "type": "short",
+      "year": 2019,
+      "no": 41,
+      "stem": "设线性表 L=(a₁,a₂,a₃,⋯,a_(n−1),a_(n−1),aₙ) 采用带头结点的单链表保存，链表中的结点定义如下：\ntypedef struct node\nint data;\nstruct node *next;\nNODE;\n请设计一个空间复杂度为 O(1) 且时间上尽可能高效的算法，重新排列 L 中的各结点，得到线性表 L^(′)=(a₁,aₙ,a₂,a_(n−1),a₃,a_(n−2),⋯) 。要求：\n(1) 给出算法的基本设计思想。\n(2) 根据设计思想，采用 C 或 C++ 语言描述算法，关键之处给出注释。\n(3) 说明你所设计算法的时间复杂度。",
+      "answer": "**(1)** L' 是从前面取一个、从后面取一个交替组成的。为了能从后往前取，先把后半段原地逆置：① 用快慢指针找中间结点（p 走一步、q 走两步，q 到表尾时 p 在中间）；② 把 p 之后的结点原地逆置；③ 从前后两段各取一个结点交替插入。\n\n```c\nvoid change_list(NODE *h) {\n    NODE *p, *q, *r, *s;\n    p = q = h;\n    while (q->next != NULL) {        // ① 找中间结点\n        p = p->next;                 // p 走一步\n        q = q->next;\n        if (q->next != NULL) q = q->next;   // q 走两步\n    }\n    q = p->next;                     // p 为中间结点，q 为后半段首结点\n    p->next = NULL;\n    while (q != NULL) {              // ② 后半段头插到 p 之后（原地逆置）\n        r = q->next;\n        q->next = p->next;\n        p->next = q;\n        q = r;\n    }\n    s = h->next;                     // s 指向前半段第一个数据结点\n    q = p->next;                     // q 指向逆置后的后半段第一个结点\n    p->next = NULL;\n    while (q != NULL) {              // ③ 把后半段结点依次插到 s 之后\n        r = q->next;\n        q->next = s->next;\n        s->next = q;\n        s = q->next;                 // s 指向前半段的下一个插入点\n        q = r;\n    }\n}\n```\n\n**(3)** 三步各扫描 O(n)，时间复杂度 O(n)。",
+      "analysis": "**考点**：带头结点单链表原地重排为 a1,an,a2,an−1,…，空间 O(1)\n\n**提示**：\n- 题目限定 O(1) 空间，不能借助数组或栈存后半段\n- 找中点、逆置、合并分别写成三段，各给分",
+      "source": "2019 年 408 真题 · 第 41 题"
+    },
+    {
+      "id": "ds2-z2020-41",
+      "type": "short",
+      "year": 2020,
+      "no": 41,
+      "stem": "定义三元组 (a,b,c) （ a,b,c 均为正数）的距离 D=∣a−b∣+∣b−c∣+∣c−a∣ 。给定 3 个非空整数集合 S₁,S₂,S₃ ，按升序分别存储在 3 个数组中。请设计一个尽可能高效的算法，计算并输出所有可能的三元组 (a,b,c) （ a∈S₁,b∈S₂,c∈S₃ ）中的最小距离。例如 S₁=−1,0,9,S₂=−25,−10,10,11,S₃=2,9,17,30,41 。则最小距离为 2 ，相应的三元组为 (9,10,9) 。\n要求：\n（1）给出算法的基本设计思想；\n（2）根据设计思想，采用 C 或 C++ 语言描述算法，关键之处给出注释；\n（3）说明你所设计算法的时间复杂度和空间复杂度",
+      "answer": "**(1)** 把三个数放到数轴上，D 等于最大值与最小值距离的 2 倍，所以只需缩小“最大 − 最小”。用下标 i、j、k 分别指向三个数组开头，每次计算当前三元组的 D 并更新 Dₘᵢₙ，然后让**最小的那个数的下标加 1**（只有它变大才可能让距离缩短）。任一数组扫完即结束。\n\n```c\n#define INT_MAX 0x7fffffff\nint abs_(int a) { return a < 0 ? -a : a; }\nbool xls_min(int a, int b, int c) {      // a 是否为三者最小\n    return a <= b && a <= c;\n}\nint findMinofTrip(int A[], int n, int B[], int m, int C[], int p) {\n    int i = 0, j = 0, k = 0, D_min = INT_MAX, D;\n    while (i < n && j < m && k < p && D_min > 0) {\n        D = abs_(A[i] - B[j]) + abs_(B[j] - C[k]) + abs_(C[k] - A[i]);\n        if (D < D_min) D_min = D;         // 更新最小距离\n        if (xls_min(A[i], B[j], C[k])) i++;   // 最小值所在数组下标后移\n        else if (xls_min(B[j], C[k], A[i])) j++;\n        else k++;\n    }\n    return D_min;\n}\n```\n\n**(3)** 设 n=|S₁|+|S₂|+|S₃|，时间复杂度 O(n)，空间复杂度 O(1)。",
+      "analysis": "**考点**：三个升序数组中各取一个数，三元组距离 |a−b|+|b−c|+|c−a| 的最小值\n\n**提示**：\n- 暴力三重循环 O(n₁n₂n₃) 正确也给一部分分\n- D=2(max-min) 是关键的一句，写进设计思想",
+      "source": "2020 年 408 真题 · 第 41 题"
+    },
+    {
+      "id": "ds2-z2021-1",
+      "type": "single",
+      "year": 2021,
+      "no": 1,
+      "stem": "已知头指针 h 指向一个带头结点的非空单循环链表，结点结构为\ndatanext其中 next 是指向直接后继结点的指针，p 是尾指针，q 是临时指针。现要删除该链表的第一个元素，正确的语句序列是（）。",
+      "options": [
+        "h->next = h->next->next; q = h->next; free(q);",
+        "q = h->next; h->next = h->next->next; free(q);",
+        "q = h->next; h->next = q->next; if (p != q) p = h; free(q);",
+        "q = h->next; h->next = q->next; if (p == q) p = h; free(q);"
+      ],
+      "answer": 3,
+      "analysis": "**考点**：带头结点的循环单链表（h 头指针、p 尾指针）删除第一个元素\n\n**解析**：摘下第一个结点：`q = h->next; h->next = q->next;`。若表里只有这 1 个元素，它同时是尾结点，删掉后尾指针要回到头结点：`if (p == q) p = h;` 再 `free(q)` → **D**。\n\n**易错**：\n- B：只剩 1 个元素时 p 仍指向已释放的结点\n- C：条件写反，`p != q` 时把尾指针改成头结点，链表就“断尾”了",
+      "source": "2021 年 408 真题 · 第 1 题"
+    },
+    {
+      "id": "ds2-z2023-1",
+      "type": "single",
+      "year": 2023,
+      "no": 1,
+      "stem": "下列对顺序存储的有序表（长度为 n）实现给定操作的算法中平均时间复杂度为 O(1) 的是（）。",
+      "options": [
+        "查找包含指定值元素的算法",
+        "插入包含指定值元素的算法",
+        "删除第 i 个元素的算法",
+        "获取第 i 个值的算法"
+      ],
+      "answer": 3,
+      "analysis": "**考点**：有序顺序表上平均时间复杂度为 O(1) 的操作\n\n**解析**：顺序表随机存取：第 i 个元素地址 =LOC(a₁)+(i-1)L，**获取第 i 个值**一步算出 → **D**。查找最少 O(log n)（折半），插入、删除要移动元素 O(n)。",
+      "source": "2023 年 408 真题 · 第 1 题"
+    },
+    {
+      "id": "ds2-z2023-2",
+      "type": "single",
+      "year": 2023,
+      "no": 2,
+      "stem": "现有非空双向链表 L，其结点结构为：\nprevdatanextprev 是指向前直接前驱结点的指针，next 是指向直接后继结点的指针。若要在 L 中指针 p 所指向的结点（非尾结点）之后插入指针 s 指向的新结点，则在执行了语句序列： s->next=p->next; p->next=s，后，还要执行（）。",
+      "options": [
+        "s->next->prev=p; s->prev=p;",
+        "p->next->prev=s; s->prev=p;",
+        "s->prev=s->next->prev; s->next->prev=s;",
+        "p->next->prev=s->prev; s->next->prev=p;"
+      ],
+      "answer": 2,
+      "analysis": "**考点**：双链表 p 后插入 s，已执行 s->next = p->next; p->next = s; 还要执行\n\n**解析**：还差两根指针：s 的 prev 指向 p、原后继的 prev 指向 s。此时 `s->next->prev` 仍是 p，所以 `s->prev = s->next->prev`（= p），再 `s->next->prev = s` → **C**。\n\n**易错**：\n- B：`p->next` 已经是 s，`p->next->prev = s` 等于 `s->prev = s`",
+      "source": "2023 年 408 真题 · 第 2 题"
+    },
+    {
+      "id": "ds2-z2024-1",
+      "type": "single",
+      "year": 2024,
+      "no": 1,
+      "stem": "已知带头结点的非空单链表 L 的头指针为 h，指针 p 指向 L 中间的一个链表结点（不是第一个和最后一个结点）。q=p->next，p->next=q->next，q->next=h->next，h->next=q。这段代码的功能是（）。",
+      "options": [
+        "把 q 指向的结点插入到 p 的后面",
+        "把 p 指向的结点插入到 q 的后面",
+        "把 p 指向的结点插入到 h 的后面",
+        "把 q 指向的结点插入到 h 的后面"
+      ],
+      "answer": 3,
+      "analysis": "**考点**：q=p->next; p->next=q->next; q->next=h->next; h->next=q; 的功能\n\n**解析**：前两句把 p 的后继 q **摘下来**，后两句把 q **头插**到头结点 h 之后 → 把 q 指向的结点插到 h 的后面 → **D**。",
+      "source": "2024 年 408 真题 · 第 1 题"
+    },
+    {
+      "id": "ds2-z2025-41",
+      "type": "short",
+      "year": 2025,
+      "no": 41,
+      "stem": "设有两个长度均为 n 的一维整型数组 A 和 res，对数组 A 中的每个元素 A[i]，计算 A[i] 与 A[j](0 ≤ i ≤ j ≤ n-1) 乘积的最大值，并将其保存到 res[i]中。例如，若 A[i] = 1, 4, -9, 6，则得到 res[i] = 6, 24, 81, 36。现给定数组 A，请设计一个时间和空间上尽可能高效的算法 calMulMax，求 res 中各元素的值。函数原型为：void calMulMax(int A[], int res[], int n)，要求：\n(1) 给出算法的基本设计思想：（4 分）\n(2) 根据设计思想，采用 C 或 C++ 语言描述算法，关键之处给出注释：（7 分）\n(3) 说明你所设计算法的时间复杂度和空间复杂度。（2 分）",
+      "answer": "**(1)** A[i]≥0 时，乘积最大要乘 A[i..n-1] 中的最大值；A[i]<0 时要乘其中的最小值。所以从右往左扫描，边扫边维护后缀最大值 max 和最小值 min（都包含 A[i] 本身），res[i]=A[i]≥0\\ ?\\ A[i]× max : A[i]× min。\n\n```c\nvoid calMulMax(int A[], int res[], int n) {\n    int max = A[n - 1], min = A[n - 1];   // A[i..n-1] 的最大、最小值\n    for (int i = n - 1; i >= 0; i--) {\n        if (A[i] > max) max = A[i];\n        if (A[i] < min) min = A[i];\n        if (A[i] >= 0) res[i] = A[i] * max;   // 非负数乘最大值\n        else res[i] = A[i] * min;             // 负数乘最小值\n    }\n}\n```\n\n**(3)** 一趟扫描，时间复杂度 O(n)；只用常数个变量，空间复杂度 O(1)。",
+      "analysis": "**考点**：res[i] = maxA[i]·A[j] | j ≥ i，时间空间尽可能高效\n\n**提示**：\n- j 可以等于 i，所以 A[i] 自己也参与 max、min（例中 −9 × −9 = 81）\n- 双重循环 O(n²) 正确也能拿大部分分",
+      "source": "2025 年 408 真题 · 第 41 题"
+    },
+    {
+      "id": "ds2-z2026-1",
+      "type": "single",
+      "year": 2026,
+      "no": 1,
+      "stem": "当存储空间有足够的空闲空间时，在保持表内元素顺序相对不变的情况下，下列哪些操作会必然导致产生移动次数（）。\nI. 表头插入一个元素\nII. 表头删除一个元素\nIII. 表尾插入一个元素\nIV. 表尾删除一个元素",
+      "options": [
+        "I、II",
+        "I、III",
+        "II、IV",
+        "III、IV"
+      ],
+      "answer": 0,
+      "analysis": "**考点**：保持次序不变时，顺序表哪些操作必然移动元素\n\n**解析**：表头插入要把全部元素后移，表头删除要把剩余元素前移；表尾插删不动别人 → Ⅰ、Ⅱ → **A**。",
+      "source": "2026 年 408 真题 · 第 1 题"
+    },
+    {
+      "id": "ds2-z2026-2",
+      "type": "single",
+      "year": 2026,
+      "no": 2,
+      "stem": "设有一个双向链表 L，结构为 [p2, p1]，头结点为 head。初始时 head = cu。现要将每个结点的 p2 指向 p1 指向结点的直接后继，应该进行的操作是（）。",
+      "options": [
+        "while(cu!=NULL) cu->p2=cu->p1->p1; cu=cu->p1;",
+        "while(cu!=NULL && cu->p2!=NULL) cu->p2 = cu->p1->p1; cu = cu->p1;",
+        "while(cu!=NULL) if(cu->p1!=NULL) cu->p2=cu->p1->p1; cu=cu->p1;",
+        "while(cu!=NULL) if(cu->p1!=NULL) cu->p2=cu->p1->p1; else cu->p2=NULL; cu=cu->p1;"
+      ],
+      "answer": 3,
+      "analysis": "**考点**：让每个结点的 p2 指向“p1 所指结点的直接后继”的循环写法\n\n**解析**：每个结点都要处理且 cu 每轮都要后移：有后继就 `cu->p2 = cu->p1->p1`，尾结点没有后继就置 NULL，然后 `cu = cu->p1` → **D**。\n\n**易错**：\n- A、B：到尾结点时 `cu->p1` 是 NULL，`cu->p1->p1` 空指针崩溃（B 的条件 `cu->p2 != NULL` 还会一开始就不进循环）\n- C：尾结点时 if 不成立，cu 不再前进 → 死循环",
+      "source": "2026 年 408 真题 · 第 2 题"
+    }
+  ]
+}

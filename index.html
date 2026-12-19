@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rooooory·408 study</title>
-  <meta name="description" content="408 复习站：四科章节笔记可增删改，例题与课后习题可作答，数据保存在本机浏览器。">
+  <meta name="description" content="408 复习站：四科章节笔记可增删改并写入 GitHub 仓库，例题、课后习题与历年真题从仓库题库读取、每周自动同步。">
   <meta name="theme-color" content="#A31F34">
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
   <script>
@@ -60,8 +60,8 @@
   <footer class="foot">
     <div class="foot-in">
       <span class="foot-copy">© 2022 – 2026 <a href="#/">Rooooory</a> · 408 复习站</span>
-      <span>笔记连接 GitHub 后写入仓库 data/notes.json，未连接时与作答记录一起保存在本机浏览器。</span>
-      <span>种子题目来源：严蔚敏 / 唐朔飞 / 汤小丹 / 谢希仁教材例题与课后题、408 真题及 408-review。</span>
+      <span>笔记连接 GitHub 后写入仓库 notes/&lt;科目&gt;/&lt;章号&gt;.json；题库从仓库 exercises/ 读取（每周自动同步）；未连接时的改动与作答记录保存在本机浏览器。</span>
+      <span>题目来源：严蔚敏 / 唐朔飞 / 汤小丹 / 谢希仁教材例题与课后题；历年真题与解析来自开源项目 xundaoke/408-review（CC BY-NC-SA 4.0，仅供学习交流）。</span>
     </div>
   </footer>
 
@@ -71,6 +71,7 @@
   <script src="study/js/md.js"></script>
   <script src="study/js/store.js"></script>
   <script src="study/js/cloud.js"></script>
+  <script src="study/js/bank.js"></script>
   <script src="study/js/data-ds.js"></script>
   <script src="study/js/data-co.js"></script>
   <script src="study/js/data-os.js"></script>

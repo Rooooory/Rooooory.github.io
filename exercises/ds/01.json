@@ -1,0 +1,214 @@
+{
+  "course": "ds",
+  "courseName": "数据结构",
+  "chapter": 1,
+  "chapterTitle": "绪论",
+  "updatedAt": "2026-12-19T02:32:03Z",
+  "sources": [
+    "教材例题与课后习题",
+    "408 统考历年真题（2009—2026）"
+  ],
+  "examples": [
+    {
+      "id": "ds1-ex1",
+      "type": "single",
+      "stem": "下列程序段的时间复杂度是（　）。\n\n```c\nfor (i = 1; i <= n; i *= 2)\n    for (j = 1; j <= n; j++)\n        x++;\n```",
+      "options": [
+        "O(n)",
+        "O(n log n)",
+        "O(n²)",
+        "O(log n)"
+      ],
+      "answer": 1,
+      "analysis": "外层循环 `i` 每次乘 2，执行约 `log₂n` 次；内层循环每次执行 `n` 次。两层独立，相乘得 `O(n log n)`。",
+      "source": "408 基础题 · 绪论"
+    },
+    {
+      "id": "ds1-ex2",
+      "type": "judge",
+      "stem": "数据的逻辑结构与存储结构一一对应，同一种逻辑结构只能有唯一的存储结构。",
+      "answer": false,
+      "analysis": "同一逻辑结构可以有多种存储结构。例如线性表既可以顺序存储（数组），也可以链式存储（链表）。",
+      "source": "408 基础题 · 绪论"
+    },
+    {
+      "id": "ds1-ex3",
+      "type": "short",
+      "stem": "简述算法的五个重要特性。",
+      "answer": "有穷性：算法必须在有穷步之后结束，且每一步都在有穷时间内完成。\n确定性：相同输入只能得到相同输出，每条指令含义明确无二义。\n可行性：算法中描述的操作都可以通过已实现的基本运算执行有限次来实现。\n输入：有零个或多个输入。\n输出：有一个或多个输出，没有输出的算法没有意义。",
+      "analysis": "记忆口诀：有穷、确定、可行、输入、输出。注意“算法可以没有输入，但必须有输出”。",
+      "source": "严蔚敏教材例题 · 第1章"
+    }
+  ],
+  "homework": [
+    {
+      "id": "ds1-hw1",
+      "type": "single",
+      "stem": "下列程序段的时间复杂度是（　）。\n\n```c\ni = 1;\nwhile (i <= n)\n    i = i * 3;\n```",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(n²)",
+        "O(√n)"
+      ],
+      "answer": 1,
+      "analysis": "设执行 `k` 次后退出，则 `3^k > n`，`k ≈ log₃n`，故为 `O(log n)`。",
+      "source": "严蔚敏教材课后题 · 第1章"
+    },
+    {
+      "id": "ds1-hw2",
+      "type": "blank",
+      "stem": "顺序存储结构借助___实现，链式存储结构借助___实现。",
+      "answer": "数组、指针",
+      "alt": [
+        "数组、指针",
+        "数组,指针",
+        "数组指针",
+        "数组 指针",
+        "数组/指针",
+        "数组和指针",
+        "数组与指针"
+      ],
+      "analysis": "顺序存储用一组地址连续的存储单元（数组）依次存放元素；链式存储用指针表示元素之间的逻辑关系。",
+      "source": "严蔚敏教材课后题 · 第1章"
+    },
+    {
+      "id": "ds1-hw3",
+      "type": "judge",
+      "stem": "算法的时间复杂度与所用计算机的硬件速度有关。",
+      "answer": false,
+      "analysis": "时间复杂度是问题规模 n 的函数，只与算法本身有关；实际运行时间才与机器有关。",
+      "source": "408-review · 绪论"
+    }
+  ],
+  "exam": [
+    {
+      "id": "ds1-z2011-1",
+      "type": "single",
+      "year": 2011,
+      "no": 1,
+      "stem": "设 n 是描述问题规模的非负整数，下面程序片段的时间复杂度是（）。\nx = 2;\nwhile (x < n / 2)\nx = 2 * x;",
+      "options": [
+        "O(logn)",
+        "O(n)",
+        "O(nlog₂n)",
+        "O(n²)"
+      ],
+      "answer": 0,
+      "analysis": "**考点**：x = 2; while(x < n/2) x = 2x; 的时间复杂度\n\n**推导**：\n1. 设执行 t 次，结束时 x=2^(t+1)≥ n/2\n2. t≈log₂ n-2 → O(log n) → **A**",
+      "source": "2011 年 408 真题 · 第 1 题"
+    },
+    {
+      "id": "ds1-z2012-1",
+      "type": "single",
+      "year": 2012,
+      "no": 1,
+      "stem": "求整数 n(n≥0) 阶乘的算法如下，其时间复杂度是（）。\nint fact(int n)\nif (n <= 1) return 1;\nreturn n * fact(n - 1);",
+      "options": [
+        "O(log₂n))",
+        "O(n)",
+        "O(nlog₂n))",
+        "O(n²)"
+      ],
+      "answer": 1,
+      "analysis": "**考点**：递归求 n! 的时间复杂度\n\n**推导**：\n1. T(n)=T(n-1)+1，T(1)=1\n2. 展开 T(n)=T(1)+(n-1)=n → O(n) → **B**",
+      "source": "2012 年 408 真题 · 第 1 题"
+    },
+    {
+      "id": "ds1-z2014-1",
+      "type": "single",
+      "year": 2014,
+      "no": 1,
+      "stem": "下列程序段的时间复杂度是（）。\ncount = 0;\nfor (k = 1; k <= n; k *= 2)\nfor (j = 1; j <= n; j++)\ncount++;",
+      "options": [
+        "O(log₂n)",
+        "O(n)",
+        "O(nlog₂n)",
+        "O(n²)"
+      ],
+      "answer": 2,
+      "analysis": "**考点**：外层 k*=2、内层 j 从 1 到 n 的二重循环\n\n**推导**：\n1. 外层 k=1,2,4,…≤ n：约 log₂ n 次\n2. 内层与 k 无关，每次 n 次\n3. 相乘 O(nlog₂ n) → **C**",
+      "source": "2014 年 408 真题 · 第 1 题"
+    },
+    {
+      "id": "ds1-z2015-1",
+      "type": "single",
+      "year": 2015,
+      "no": 1,
+      "stem": "已知程序如下：\nint S(int n)\nreturn (n <= 0) ? 0 : S(n - 1) + n;\n\nvoid main()\ncout << S(1);\n\n程序运行时使用栈来保存调用过程的信息，自栈底到栈顶保存的信息依次对应的是（）。",
+      "options": [
+        "main() → S(1) → S(0)",
+        "S(0) → S(1) → main()",
+        "main() → S(0) → S(1)",
+        "S(1) → S(0) → main()"
+      ],
+      "answer": 0,
+      "analysis": "**考点**：递归 S(1) 运行时，栈底到栈顶保存的调用信息\n\n**解析**：先调用的先入栈：`main()` 调 `S(1)`，`S(1)` 调 `S(0)`。栈底 → 栈顶依次是 **main() → S(1) → S(0)** → **A**。",
+      "source": "2015 年 408 真题 · 第 1 题"
+    },
+    {
+      "id": "ds1-z2017-1",
+      "type": "single",
+      "year": 2017,
+      "no": 1,
+      "stem": "下列函数的时间复杂度是（）。\nint func(int n)\nint i = 0, sum = 0;\nwhile(sum < n)\nsum += ++i;\nreturn i;",
+      "options": [
+        "O(log₂n)",
+        "O(n^(1/2))",
+        "O(n)",
+        "O(nlog₂n)"
+      ],
+      "answer": 1,
+      "analysis": "**考点**：while(sum < n) sum += ++i; 的时间复杂度\n\n**推导**：\n1. 执行 k 次后 sum=1+2+…+k=k(k+1)/2\n2. k(k+1)/2≥ n → k≈√(2n) → O(n^(1/2)) → **B**",
+      "source": "2017 年 408 真题 · 第 1 题"
+    },
+    {
+      "id": "ds1-z2019-1",
+      "type": "single",
+      "year": 2019,
+      "no": 1,
+      "stem": "设 n 是描述问题规模的非负整数，下列程序段的时间复杂度是（）。\nx = 0;\nwhile (n >= (x + 1) * (x + 1))\nx = x + 1;",
+      "options": [
+        "O(logn)",
+        "O(n^(1/2))",
+        "O(n)",
+        "O(n²)"
+      ],
+      "answer": 1,
+      "analysis": "**考点**：while(n >= (x+1)*(x+1)) x++; 的时间复杂度\n\n**解析**：x 从 0 每次加 1，一直加到 (x+1)²>n，即执行 ⌊√n⌋ 次 → O(n^(1/2)) → **B**。",
+      "source": "2019 年 408 真题 · 第 1 题"
+    },
+    {
+      "id": "ds1-z2022-1",
+      "type": "single",
+      "year": 2022,
+      "no": 1,
+      "stem": "下列程序段的时间复杂度是（）。\nint sum = 0;\nfor (int i = 1; i < n; i *= 2)\nfor (int j = 0; j < i; j++)\nsum++;",
+      "options": [
+        "O(log₂n)",
+        "O(n)",
+        "O(nlog₂n)",
+        "O(n²)"
+      ],
+      "answer": 1,
+      "analysis": "**考点**：外层 i*=2、内层 j < i 的二重循环\n\n**推导**：\n1. 内层执行 i 次，i=1,2,4,…,2^(k-1)<n\n2. 总次数 1+2+…+2^(k-1)=2^(k)-1<2n\n3. → O(n) → **B**\n\n**易错**：\n- C O(nlog n)：把外层次数 × 内层**最大**次数，忽略了内层次数是逐次翻倍的",
+      "source": "2022 年 408 真题 · 第 1 题"
+    },
+    {
+      "id": "ds1-z2025-1",
+      "type": "single",
+      "year": 2025,
+      "no": 1,
+      "stem": "以下 C 代码的时间复杂度是（）。\nint count = 0;\nfor (int i=0; i*i<n; i++)\nfor (int j=0; j<i; j++)\ncount++;",
+      "options": [
+        "O(log₂n)",
+        "O(n)",
+        "O(nlog₂n)",
+        "O(n²)"
+      ],
+      "answer": 1,
+      "analysis": "**考点**：外层 i*i < n、内层 j < i 的二重循环\n\n**推导**：\n1. 外层 i=0,1,…,⌈√n⌉-1\n2. 总次数 0+1+…+(√n-1)≈ n/2\n3. → O(n) → **B**",
+      "source": "2025 年 408 真题 · 第 1 题"
+    }
+  ]
+}
